@@ -1,13 +1,11 @@
 ---
 plugins: ["../../plugins/general-kit", "../../plugins/cms-kit"]
 append_system_prompt: |
-  This project's CLAUDE.md (simulated for the eval) has this Project roles table:
-  | Role | Now |
-  |---|---|
-  | literature directory (research skill) | `literature/` |
-  | claims index (shared, research skill) | `claims-index/` |
-  | bibliography of the document | `refs.bib` |
-  | journal | `JOURNAL.md` |
+  This project's CLAUDE.md (simulated for the eval) names these paths in its Project roles table:
+  literature directory (research skill): `literature/`;
+  claims index (shared, research skill): `claims-index/`;
+  bibliography of the document: `refs.bib`;
+  journal: `JOURNAL.md`.
 max_turns: 150
 runs: 1
 timeout_seconds: 3600
