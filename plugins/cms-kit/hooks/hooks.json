@@ -1,0 +1,13 @@
+{
+  "description": "Denies EOS FUSE paths when the project opts in via .claude/cms_kit.json (blockEosFuse)",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Monitor|Read|Edit|Write|NotebookEdit|Glob|Grep",
+        "hooks": [
+          {"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/block_eos_fuse.py\"", "timeout": 10}
+        ]
+      }
+    ]
+  }
+}

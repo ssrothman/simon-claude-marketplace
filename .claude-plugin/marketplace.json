@@ -1,0 +1,11 @@
+{
+  "name": "simon-claude-marketplace",
+  "owner": {"name": "Simon Rothman"},
+  "description": "Claude Code plugins for research software and CMS analysis",
+  "plugins": [
+    {"name": "general-kit", "source": "./plugins/general-kit",
+     "description": "Research workflow: verified literature research, review dialogues, technical notes, mutation testing, batch jobs, project scaffolding"},
+    {"name": "cms-kit", "source": "./plugins/cms-kit",
+     "description": "CMS analysis: plotting, datasets, POG recommendations, grid production, CMSSW development"}
+  ]
+}

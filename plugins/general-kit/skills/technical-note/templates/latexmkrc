@@ -1,0 +1,10 @@
+# latexmk configuration shared by every document of a repository (general-kit technical-note skill). Builds use
+# `latexmk -r <this file> DOC.tex`, or plain `latexmk DOC.tex` in a directory with a `latexmkrc` symlink to it; an
+# editor extension (e.g. LaTeX Workshop) can pass it with -r. Intermediate files go to .latex-build/ beside the
+# document; only the PDF and the SyncTeX file stay next to the source.
+
+$do_cd = 1;                 # run in the document's directory, so the paths below are relative to it
+$pdf_mode = 1;              # pdflatex
+$aux_dir = '.latex-build';
+$out_dir = '.';
+$pdflatex = 'pdflatex -synctex=1 -interaction=nonstopmode -file-line-error %O %S';

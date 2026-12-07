@@ -1,0 +1,13 @@
+{
+  "description": "Approves the commands the project lists in .claude/safe_commands.json (no file: no effect)",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/safe_commands.py\"", "timeout": 10}
+        ]
+      }
+    ]
+  }
+}

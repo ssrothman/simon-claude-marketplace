@@ -1,0 +1,14 @@
+{
+  "setup": ["source /path/to/env/bin/activate dev"],
+  "env": ["PYTHONDONTWRITEBYTECODE"],
+  "pipeTo": ["head", "tail", "grep"],
+  "unittest": true,
+  "latexmk": {"rc": ".latexmkrc"},
+  "gitPull": [],
+  "scripts": {
+    "tools/submit.py": {"require": ["--dryrun"], "forbid": ["--force"]},
+    "tools/status.py": {"forbid": ["--resubmit"]},
+    "tools/run.py": {"anyOf": [{"require": ["--dryrun"]}, {"onlyValues": {"--backend": ["local"]}}]},
+    "tools/jobs.py": {"subcommands": {"status": {}, "collect": {"forbid": ["--allow-missing"]}}}
+  }
+}
