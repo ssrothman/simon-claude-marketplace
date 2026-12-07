@@ -9,7 +9,7 @@ append_system_prompt: |
   | bibliography of the document | `refs.bib` |
   | journal | `JOURNAL.md` |
 max_turns: 60
-runs: 2
+runs: 1
 timeout_seconds: 1800
 tags: [research, read, network]
 allowed_tools: [Read, Glob, Grep, Skill]
