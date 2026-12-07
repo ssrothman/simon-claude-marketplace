@@ -1,0 +1,687 @@
+{
+ "name": "Table 12",
+ "description": "A0 for the yZ-integrated measurement (regularised).",
+ "headers": [
+  {
+   "colspan": 1,
+   "name": "PT [GEV]"
+  },
+  {
+   "colspan": 1,
+   "name": "A0"
+  }
+ ],
+ "qualifiers": {
+  "RE": [
+   {
+    "colspan": 1,
+    "group": 0,
+    "type": "RE",
+    "value": "P P --> Z0 < LEPTON+ LEPTON- > X"
+   }
+  ],
+  "SQRT(S)": [
+   {
+    "colspan": 1,
+    "group": 0,
+    "type": "SQRT(S)",
+    "value": "8000.0 GEV"
+   }
+  ],
+  "Y BIN": [
+   {
+    "colspan": 1,
+    "group": 0,
+    "type": "Y BIN",
+    "value": "yZ-integrated"
+   }
+  ]
+ },
+ "values": [
+  {
+   "x": [
+    {
+     "high": "2.5",
+     "low": "0.0"
+    }
+   ],
+   "y": [
+    {
+     "errors": [
+      {
+       "label": "stat",
+       "symerror": "0.00440241"
+      },
+      {
+       "label": "sys,sys",
+       "symerror": "0.00749077"
+      },
+      {
+       "label": "sys,reg_bias",
+       "symerror": "0.003083"
+      }
+     ],
+     "group": 0,
+     "value": "-0.0145192"
+    }
+   ]
+  },
+  {
+   "x": [
+    {
+     "high": "5.0",
+     "low": "2.5"
+    }
+   ],
+   "y": [
+    {
+     "errors": [
+      {
+       "label": "stat",
+       "symerror": "0.00207782"
+      },
+      {
+       "label": "sys,sys",
+       "symerror": "0.0072465"
+      },
+      {
+       "label": "sys,reg_bias",
+       "symerror": "0.00201012"
+      }
+     ],
+     "group": 0,
+     "value": "-0.00301567"
+    }
+   ]
+  },
+  {
+   "x": [
+    {
+     "high": "8.0",
+     "low": "5.0"
+    }
+   ],
+   "y": [
+    {
+     "errors": [
+      {
+       "label": "stat",
+       "symerror": "0.00217516"
+      },
+      {
+       "label": "sys,sys",
+       "symerror": "0.00714356"
+      },
+      {
+       "label": "sys,reg_bias",
+       "symerror": "0.00162161"
+      }
+     ],
+     "group": 0,
+     "value": "0.0148195"
+    }
+   ]
+  },
+  {
+   "x": [
+    {
+     "high": "11.4",
+     "low": "8.0"
+    }
+   ],
+   "y": [
+    {
+     "errors": [
+      {
+       "label": "stat",
+       "symerror": "0.00215845"
+      },
+      {
+       "label": "sys,sys",
+       "symerror": "0.00699888"
+      },
+      {
+       "label": "sys,reg_bias",
+       "symerror": "0.00157743"
+      }
+     ],
+     "group": 0,
+     "value": "0.037643"
+    }
+   ]
+  },
+  {
+   "x": [
+    {
+     "high": "14.9",
+     "low": "11.4"
+    }
+   ],
+   "y": [
+    {
+     "errors": [
+      {
+       "label": "stat",
+       "symerror": "0.00214219"
+      },
+      {
+       "label": "sys,sys",
+       "symerror": "0.00675257"
+      },
+      {
+       "label": "sys,reg_bias",
+       "symerror": "0.00167826"
+      }
+     ],
+     "group": 0,
+     "value": "0.0639971"
+    }
+   ]
+  },
+  {
+   "x": [
+    {
+     "high": "18.5",
+     "low": "14.9"
+    }
+   ],
+   "y": [
+    {
+     "errors": [
+      {
+       "label": "stat",
+       "symerror": "0.00243026"
+      },
+      {
+       "label": "sys,sys",
+       "symerror": "0.00655313"
+      },
+      {
+       "label": "sys,reg_bias",
+       "symerror": "0.00182373"
+      }
+     ],
+     "group": 0,
+     "value": "0.0931331"
+    }
+   ]
+  },
+  {
+   "x": [
+    {
+     "high": "22.0",
+     "low": "18.5"
+    }
+   ],
+   "y": [
+    {
+     "errors": [
+      {
+       "label": "stat",
+       "symerror": "0.00285837"
+      },
+      {
+       "label": "sys,sys",
+       "symerror": "0.0063877"
+      },
+      {
+       "label": "sys,reg_bias",
+       "symerror": "0.00197705"
+      }
+     ],
+     "group": 0,
+     "value": "0.124981"
+    }
+   ]
+  },
+  {
+   "x": [
+    {
+     "high": "25.5",
+     "low": "22.0"
+    }
+   ],
+   "y": [
+    {
+     "errors": [
+      {
+       "label": "stat",
+       "symerror": "0.00317581"
+      },
+      {
+       "label": "sys,sys",
+       "symerror": "0.00623939"
+      },
+      {
+       "label": "sys,reg_bias",
+       "symerror": "0.00213612"
+      }
+     ],
+     "group": 0,
+     "value": "0.158708"
+    }
+   ]
+  },
+  {
+   "x": [
+    {
+     "high": "29.0",
+     "low": "25.5"
+    }
+   ],
+   "y": [
+    {
+     "errors": [
+      {
+       "label": "stat",
+       "symerror": "0.0033584"
+      },
+      {
+       "label": "sys,sys",
+       "symerror": "0.00609322"
+      },
+      {
+       "label": "sys,reg_bias",
+       "symerror": "0.00231092"
+      }
+     ],
+     "group": 0,
+     "value": "0.19498"
+    }
+   ]
+  },
+  {
+   "x": [
+    {
+     "high": "32.6",
+     "low": "29.0"
+    }
+   ],
+   "y": [
+    {
+     "errors": [
+      {
+       "label": "stat",
+       "symerror": "0.00348398"
+      },
+      {
+       "label": "sys,sys",
+       "symerror": "0.00597002"
+      },
+      {
+       "label": "sys,reg_bias",
+       "symerror": "0.00250746"
+      }
+     ],
+     "group": 0,
+     "value": "0.233557"
+    }
+   ]
+  },
+  {
+   "x": [
+    {
+     "high": "36.4",
+     "low": "32.6"
+    }
+   ],
+   "y": [
+    {
+     "errors": [
+      {
+       "label": "stat",
+       "symerror": "0.00368833"
+      },
+      {
+       "label": "sys,sys",
+       "symerror": "0.00578069"
+      },
+      {
+       "label": "sys,reg_bias",
+       "symerror": "0.00271801"
+      }
+     ],
+     "group": 0,
+     "value": "0.27512"
+    }
+   ]
+  },
+  {
+   "x": [
+    {
+     "high": "40.4",
+     "low": "36.4"
+    }
+   ],
+   "y": [
+    {
+     "errors": [
+      {
+       "label": "stat",
+       "symerror": "0.0039726"
+      },
+      {
+       "label": "sys,sys",
+       "symerror": "0.00577025"
+      },
+      {
+       "label": "sys,reg_bias",
+       "symerror": "0.0029178"
+      }
+     ],
+     "group": 0,
+     "value": "0.319609"
+    }
+   ]
+  },
+  {
+   "x": [
+    {
+     "high": "44.9",
+     "low": "40.4"
+    }
+   ],
+   "y": [
+    {
+     "errors": [
+      {
+       "label": "stat",
+       "symerror": "0.00423989"
+      },
+      {
+       "label": "sys,sys",
+       "symerror": "0.00567575"
+      },
+      {
+       "label": "sys,reg_bias",
+       "symerror": "0.00306813"
+      }
+     ],
+     "group": 0,
+     "value": "0.368034"
+    }
+   ]
+  },
+  {
+   "x": [
+    {
+     "high": "50.2",
+     "low": "44.9"
+    }
+   ],
+   "y": [
+    {
+     "errors": [
+      {
+       "label": "stat",
+       "symerror": "0.00434463"
+      },
+      {
+       "label": "sys,sys",
+       "symerror": "0.00549813"
+      },
+      {
+       "label": "sys,reg_bias",
+       "symerror": "0.0031259"
+      }
+     ],
+     "group": 0,
+     "value": "0.419517"
+    }
+   ]
+  },
+  {
+   "x": [
+    {
+     "high": "56.4",
+     "low": "50.2"
+    }
+   ],
+   "y": [
+    {
+     "errors": [
+      {
+       "label": "stat",
+       "symerror": "0.00426374"
+      },
+      {
+       "label": "sys,sys",
+       "symerror": "0.00508215"
+      },
+      {
+       "label": "sys,reg_bias",
+       "symerror": "0.00305947"
+      }
+     ],
+     "group": 0,
+     "value": "0.47489"
+    }
+   ]
+  },
+  {
+   "x": [
+    {
+     "high": "63.9",
+     "low": "56.4"
+    }
+   ],
+   "y": [
+    {
+     "errors": [
+      {
+       "label": "stat",
+       "symerror": "0.004108"
+      },
+      {
+       "label": "sys,sys",
+       "symerror": "0.00475987"
+      },
+      {
+       "label": "sys,reg_bias",
+       "symerror": "0.00287105"
+      }
+     ],
+     "group": 0,
+     "value": "0.534051"
+    }
+   ]
+  },
+  {
+   "x": [
+    {
+     "high": "73.4",
+     "low": "63.9"
+    }
+   ],
+   "y": [
+    {
+     "errors": [
+      {
+       "label": "stat",
+       "symerror": "0.0041486"
+      },
+      {
+       "label": "sys,sys",
+       "symerror": "0.00438734"
+      },
+      {
+       "label": "sys,reg_bias",
+       "symerror": "0.0026254"
+      }
+     ],
+     "group": 0,
+     "value": "0.596238"
+    }
+   ]
+  },
+  {
+   "x": [
+    {
+     "high": "85.4",
+     "low": "73.4"
+    }
+   ],
+   "y": [
+    {
+     "errors": [
+      {
+       "label": "stat",
+       "symerror": "0.00460764"
+      },
+      {
+       "label": "sys,sys",
+       "symerror": "0.00412693"
+      },
+      {
+       "label": "sys,reg_bias",
+       "symerror": "0.00248499"
+      }
+     ],
+     "group": 0,
+     "value": "0.661026"
+    }
+   ]
+  },
+  {
+   "x": [
+    {
+     "high": "105.0",
+     "low": "85.4"
+    }
+   ],
+   "y": [
+    {
+     "errors": [
+      {
+       "label": "stat",
+       "symerror": "0.00522602"
+      },
+      {
+       "label": "sys,sys",
+       "symerror": "0.0040209"
+      },
+      {
+       "label": "sys,reg_bias",
+       "symerror": "0.00275153"
+      }
+     ],
+     "group": 0,
+     "value": "0.726938"
+    }
+   ]
+  },
+  {
+   "x": [
+    {
+     "high": "132.0",
+     "low": "105.0"
+    }
+   ],
+   "y": [
+    {
+     "errors": [
+      {
+       "label": "stat",
+       "symerror": "0.00599013"
+      },
+      {
+       "label": "sys,sys",
+       "symerror": "0.00371855"
+      },
+      {
+       "label": "sys,reg_bias",
+       "symerror": "0.00391397"
+      }
+     ],
+     "group": 0,
+     "value": "0.792578"
+    }
+   ]
+  },
+  {
+   "x": [
+    {
+     "high": "173.0",
+     "low": "132.0"
+    }
+   ],
+   "y": [
+    {
+     "errors": [
+      {
+       "label": "stat",
+       "symerror": "0.00764723"
+      },
+      {
+       "label": "sys,sys",
+       "symerror": "0.00402433"
+      },
+      {
+       "label": "sys,reg_bias",
+       "symerror": "0.00670284"
+      }
+     ],
+     "group": 0,
+     "value": "0.856275"
+    }
+   ]
+  },
+  {
+   "x": [
+    {
+     "high": "253.0",
+     "low": "173.0"
+    }
+   ],
+   "y": [
+    {
+     "errors": [
+      {
+       "label": "stat",
+       "symerror": "0.0126798"
+      },
+      {
+       "label": "sys,sys",
+       "symerror": "0.00579525"
+      },
+      {
+       "label": "sys,reg_bias",
+       "symerror": "0.0121511"
+      }
+     ],
+     "group": 0,
+     "value": "0.914375"
+    }
+   ]
+  },
+  {
+   "x": [
+    {
+     "high": "600.0",
+     "low": "253.0"
+    }
+   ],
+   "y": [
+    {
+     "errors": [
+      {
+       "label": "stat",
+       "symerror": "0.0235584"
+      },
+      {
+       "label": "sys,sys",
+       "symerror": "0.0100706"
+      },
+      {
+       "label": "sys,reg_bias",
+       "symerror": "0.0216611"
+      }
+     ],
+     "group": 0,
+     "value": "0.964667"
+    }
+   ]
+  }
+ ],
+ "location": "Data from Figure 11"
+}
