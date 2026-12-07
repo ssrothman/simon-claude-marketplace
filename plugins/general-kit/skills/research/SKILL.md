@@ -60,8 +60,8 @@ for it.
 
 ## cite-check (inline)
 1. **Index first:** `claims.py search` with two or three key terms, then synonyms. An entry with the same claim and
-   conditions answers the request: use its sources and copy their BibTeX from the index's `refs.bib` into the
-   document's bibliography (bibliography skill, if present). An entry with status `needs-recheck` is rechecked first.
+   conditions answers the request: use its sources, and add them to the document's bibliography with the
+   bibliography skill (`bibcheck.py add`; the index's `refs.bib` holds the same verbatim entries). An entry with status `needs-recheck` is rechecked first.
 2. **Find** the source: the adapter's search (sorted by citations for established results), the references of a
    standard review, then a web search.
 3. **Open the location** in the full text (adapter's fetch tool, into `<literature>/.cache`) and copy the words that
@@ -71,7 +71,8 @@ for it.
    per claim; the claim worded with its conditions; the location as section, equation, table or page) and
    `claims.py check <index> --texts <literature>/.cache`, which checks the new quote against the full text. A source
    that could not be opened at the location is not recorded.
-5. **Report** the citation key, location and quote, whether the sentence as written is supported, and the BibTeX.
+5. **Report** the citation key, location and quote, whether the sentence as written is supported, and the BibTeX
+   (added to the document's bibliography with the bibliography skill when the sentence is in a document).
 
 The index is a git repository shared by projects: do not commit or push it unless the user asks; list the new
 entries in the report.

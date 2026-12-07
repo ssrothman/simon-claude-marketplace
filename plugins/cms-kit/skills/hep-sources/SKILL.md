@@ -1,6 +1,6 @@
 ---
 name: hep-sources
-description: Use for HEP literature work - finding papers and their citation graph on INSPIRE (sorted by citations or date), full texts (arXiv PDF and LaTeX source, publisher PDFs and scans of older papers), figures rendered as images and an index of figures and tables, numerical results from HEPData tables, CMS PAS/CADI, verbatim INSPIRE BibTeX for citations. The HEP adapter of the general-kit research skill (search, fetch, table and BibTeX tools, rate limits, HEP-specific rules); load both.
+description: Use for HEP literature work - finding papers and their citation graph on INSPIRE (sorted by citations or date), full texts (arXiv PDF and LaTeX source, publisher PDFs and scans of older papers), figures rendered as images and an index of figures and tables, numerical results from HEPData tables, CMS PAS/CADI, verbatim INSPIRE BibTeX for citations and the INSPIRE provider for general-kit's bibcheck. The HEP adapter of the general-kit research skill (search, fetch, table and BibTeX tools, rate limits, HEP-specific rules); load both.
 ---
 
 # HEP sources
@@ -76,4 +76,6 @@ experiment; completeness: `cites <top paper> --since <last year>` for the five m
   measured vs projected or recast; confidence level. Record the reference frame and the exact definition of every
   polarization or angular quantity as stated ("not stated" otherwise).
 - For HEPData-sourced claims, the verifier confirms the column assignment against the paper's caption or text.
-- Citations: BibTeX verbatim from `inspire.py bibtex`, keeping the INSPIRE texkey as the key.
+- Citations: BibTeX verbatim from INSPIRE, keeping the texkey as the key: in a document's bibliography through the
+  bibliography skill with `--provider ${CLAUDE_SKILL_DIR}/tools/inspire_bib.py` (`bibcheck.py add` and `check`),
+  elsewhere from `inspire.py bibtex`.

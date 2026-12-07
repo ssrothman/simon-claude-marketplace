@@ -4,7 +4,7 @@ Claude Code plugins for research software and CMS analysis.
 
 | Plugin | Contents |
 |---|---|
-| `general-kit` | Verified literature research, review dialogues with reviewer agents, technical notes, mutation testing, batch-job sizing and monitoring, project scaffolding (CLAUDE.md template with the project roles table) |
+| `general-kit` | Verified literature research, bibliography checks (`bibcheck.py`), review dialogues with reviewer agents, technical notes, mutation testing, batch-job sizing and monitoring, project scaffolding (CLAUDE.md template with the project roles table) |
 | `cms-kit` | CMS plotting (with the `simon-cmsplot` package), datasets (DAS, rucio, McM, brilcalc), POG recommendations, grid production (CRAB, LPC condor), CMSSW development. Depends on `general-kit`. |
 
 ## Install

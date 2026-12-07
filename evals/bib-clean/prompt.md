@@ -1,5 +1,5 @@
 ---
-plugins: ["../../plugins/general-kit"]
+plugins: ["../../plugins/general-kit", "../../plugins/cms-kit"]
 max_turns: 50
 runs: 2
 timeout_seconds: 1800

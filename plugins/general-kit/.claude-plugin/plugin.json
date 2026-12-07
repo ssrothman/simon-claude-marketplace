@@ -1,6 +1,6 @@
 {
   "name": "general-kit",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Research workflow: verified literature research, review dialogues, technical notes, mutation testing, batch jobs, project scaffolding",
   "author": {"name": "Simon Rothman"},
   "repository": "https://github.com/ssrothman/simon-claude-marketplace"
