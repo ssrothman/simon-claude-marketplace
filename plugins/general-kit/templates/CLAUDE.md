@@ -22,6 +22,8 @@ update this table (and the code pointers listed under it).
 | document figures (git-ignored) | `plots/<Study>/figures/` |
 | plots directory (git-ignored) | `plots/` |
 | literature directory (research skill: corpus, notes, reports, cache) | `literature/` |
+| claims index (research skill; a checkout of the shared index repository) | `<e.g. ~/simon-claims-index/>` |
+| bibliography of the document | `notes/<Study>/refs.bib` |
 | safe-command rules (general-kit hook) | `.claude/safe_commands.json` |
 | process registry (cmsplot) | `<path>/processes.yaml` |
 | cms-kit options (EOS FUSE block) | `.claude/cms_kit.json` |

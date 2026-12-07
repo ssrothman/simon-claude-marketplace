@@ -1,4 +1,4 @@
-# Triage prompt (verified mode, phase 3)
+# Triage prompt (compile, step 2)
 
 Fill the placeholders; paste the scope blocks and the adapter's triage rules.
 

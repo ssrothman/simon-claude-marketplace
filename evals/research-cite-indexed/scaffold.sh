@@ -2,16 +2,17 @@
 set -e
 mkdir -p claims-index literature
 cat > claims-index/drell-yan-angular.md <<'EOF'
-# Drell–Yan angular distributions
+# Drell-Yan and vector-boson angular distributions
 
-## cs-frame-z-axis
-- claim: In the Collins–Soper frame (the dilepton rest frame), the z axis is the external bisector of the angle between the momenta of the two incoming protons.
+## collins-soper-z-axis
+- claim: In the Collins-Soper frame, the z axis is the external bisector of the angle between the momenta of the two incoming protons in the dilepton (Z-boson) rest frame.
 - sources:
-  - ATLAS:2016rnf, Sec. 2: "external bisector of the angle between the momenta of the two protons"
-- verified: 2026-11-20 (literature note 1606.00689, verifier batch w2)
+  - ATLAS:2016rnf, Sec. 2 (Theoretical predictions), p. 4, paragraph before Fig. 1: "the z-axis is defined in the Z-boson rest frame as the external bisector of the angle between the momenta of the two protons"
+- verified: 2026-12-07, arXiv PDF text (arxiv_text.py), Sec. 2, quotecheck found
 - status: verified
-- bibtex:
-```bibtex
+- notes: ATLAS is cited for the explicit wording; the frame is from Collins:1977iv (ATLAS ref. [1]), whose full text (Phys. Rev. D, paywalled) was not opened; its abstract does not state the axis definition.
+EOF
+cat > claims-index/refs.bib <<'EOF'
 @article{ATLAS:2016rnf,
     author = "Aad, Georges and others",
     collaboration = "ATLAS",
@@ -26,5 +27,4 @@ cat > claims-index/drell-yan-angular.md <<'EOF'
     pages = "159",
     year = "2016"
 }
-```
 EOF

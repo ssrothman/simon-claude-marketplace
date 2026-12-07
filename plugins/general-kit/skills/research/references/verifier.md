@@ -1,4 +1,4 @@
-# Verifier prompt (verified mode, phase 6; `source-verifier` agents, never the extractor)
+# Verifier prompt (compile, step 6; `source-verifier` agents, never the extractor)
 
 ```
 You are an adversarial verifier. The claims below were written by another agent and contain errors until you have
@@ -9,6 +9,10 @@ SOURCES (id -> cache dir, links, data record): {{SOURCES}}
 ADAPTER RULES: {{ADAPTER}}
 SCOPE: {{SCOPE}}
 REPORT PATH: {{REPORT_PATH}}
+
+The quotes have already been checked by script to appear verbatim in the sources, and machine-readable values were
+copied by the table tool. Your job is what a script cannot check: whether each quote and location support the value
+AS LABELLED.
 
 For every quantitative claim and every citation claim:
 1. Open the cited location in the source (cache if present, else refetch into a new empty directory). Never change
