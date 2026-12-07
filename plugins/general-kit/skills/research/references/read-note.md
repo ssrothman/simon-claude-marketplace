@@ -38,5 +38,8 @@ Rules
   location names the record and table, and the quote is the printed line. Check the note with
   `quotecheck.py --text <full text> --text <printed tables> <note>`.
 - Never compute, convert or round a value in the note; a derived quantity is marked as ours, with its inputs.
-- Values only in figures are marked figure-only (no quote marks) with the figure number.
+- Values only in figures are marked figure-only (no quote marks) with the figure number; look at the figure (the
+  adapter's figure tool) and, where useful, add `≈ <value> (read from Fig. N, approximate)` (without quote marks,
+  which are kept for verbatim quotes). Tables are read in the LaTeX source when there is one (SKILL.md, *Figures,
+  tables and scans*).
 - Conventions (frames, signs, normalisations) are recorded exactly as stated, or "not stated".

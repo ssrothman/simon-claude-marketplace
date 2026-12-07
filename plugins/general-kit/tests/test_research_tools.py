@@ -1,6 +1,7 @@
 import contextlib
 import io
 import os
+import shutil
 import pathlib
 import sys
 import tempfile
@@ -58,6 +59,25 @@ class Quotecheck(unittest.TestCase):
         self.assertEqual(quotecheck.verdict("External bisector of the an-gle between", text), "MISSING")
         self.assertEqual(quotecheck.verdict("bisector $\\theta$ of the angle", text), "unchecked")
         self.assertEqual(quotecheck.verdict("the angle $x$ between", text), "unchecked")
+
+    def test_latex_quotes_are_found_verbatim_in_a_tex_source(self):
+        tex = quotecheck.prepare("Channel & $ee$ & $\\mu\\mu$ \\\\\n\\multicolumn{3}{c||}{$A_{0}$} & x \\\\")
+        self.assertEqual(quotecheck.verdict("Channel & $ee$ & $\\mu\\mu$", tex), "found")
+        self.assertEqual(quotecheck.verdict("Channel & $ee$ & $\\mu\\nu$", tex), "unchecked")
+        quotes, problems = quotecheck.quotes_in('- Table 4: "\\multicolumn{3}{c||}{$A_{0}$} & x"')
+        self.assertEqual((quotes, problems), (["\\multicolumn{3}{c||}{$A_{0}$} & x"], []))
+        self.assertEqual(quotecheck.verdict(quotes[0], tex), "found")
+        self.assertEqual(quotecheck.verdict("Channel & $ee$ & $\\mu\\nu$", tex, latex_searched=True), "MISSING")
+        commented = quotecheck.prepare("% Z = 5 corresponds to $p = 2.87$\nkept \\% text here\n", latex=True)
+        self.assertEqual(quotecheck.verdict("Z = 5 corresponds to $p = 2.87$", commented, True), "MISSING")
+        self.assertEqual(quotecheck.verdict("kept \\% text here", commented), "found")
+        with tempfile.TemporaryDirectory() as d:
+            t, n = os.path.join(d, "t.tex"), os.path.join(d, "n.md")
+            pathlib.Path(t).write_text("A & $2.87$ & B \\\\\n")
+            pathlib.Path(n).write_text('- "A & $2.88$ & B"\n')
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                self.assertEqual(quotecheck.main(["--text", t, n]), 1)
+            self.assertIn("MISSING", out.getvalue())
 
     def test_signs_and_ranges_are_kept(self):
         text = quotecheck.prepare("The measured value is A4 = 0.0592 in the 10\u201320 GeV bin, B = \u22121.5")
@@ -207,6 +227,45 @@ class Claims(unittest.TestCase):
             pathlib.Path(texts, "hep-ph_9705404", "text.txt").write_text("this is an old quoted sentence.")
             self.assertEqual(claims.quote_results(entries, claims.bib_entries(bib), texts),
                              [("a", "Old:1997aa", "found")])
+
+    def test_check_texts_found_through_ids_txt_by_texkey_or_doi(self):
+        bib = ('@article{Collins:1977iv,\n    doi = "10.1103/PhysRevD.16.2219",\n}\n'
+               '@article{Other:1978aa,\n    doi = "10.1103/PHYSREVD.18.1",\n}\n'
+               '@article{Missing:1979aa,\n    doi = "10.1/none",\n}\n')
+        entries = claims.parse_topic('## a\n- claim: c\n- sources:\n'
+                                     '  - Collins:1977iv, p. 2220: "so that it bisects the angle between"\n'
+                                     '  - Other:1978aa, p. 1: "a sentence of the other paper"\n'
+                                     '  - Missing:1979aa, p. 1: "a sentence nobody fetched"\n')
+        with tempfile.TemporaryDirectory() as texts:
+            for sid, ids, text in (("ins5163", "texkey: Collins:1977iv\nrecid: 5163\n", "it bisects the angle between"),
+                                   ("ins9", "doi: 10.1103/PhysRevD.18.1\n", "a sentence of the other paper"),
+                                   ("ins7", "doi: 10.1/none\n", None)):
+                os.makedirs(os.path.join(texts, sid))
+                pathlib.Path(texts, sid, "ids.txt").write_text(ids)
+                if text:
+                    pathlib.Path(texts, sid, "text.txt").write_text(text)
+            pathlib.Path(texts, "ins5163", "text.txt").write_text("choose the axis so that it bisects the angle between")
+            self.assertEqual(claims.quote_results(entries, claims.bib_entries(bib), texts),
+                             [("a", "Collins:1977iv", "found"), ("a", "Other:1978aa", "found"),
+                              ("a", "Missing:1979aa", "no-text")])
+
+    def test_check_texts_finds_table_rows_in_the_latex_source(self):
+        bib = '@article{T:2016aa,\n    eprint = "1606.00689",\n}\n'
+        entries = claims.parse_topic('## a\n- claim: c\n- sources:\n'
+                                     '  - T:2016aa, Table 4: "Data Stat. & $0.0034$ & 0.0029"\n'
+                                     '  - T:2016aa, Table 4: "Lepton & $0.0065$ & 0.0099"\n')
+        with tempfile.TemporaryDirectory() as texts:
+            os.makedirs(os.path.join(texts, "1606.00689", "src", "tables"))
+            pathlib.Path(texts, "1606.00689", "text.txt").write_text("Data Stat.\n0.0034\n0.0029\n")
+            pathlib.Path(texts, "1606.00689", "src", "tables", "t0.tex").write_text(
+                "Data Stat. & $0.0034$ & 0.0029 \\\\\nLepton & $0.0065$ & 0.0006 \\\\\n")
+            pathlib.Path(texts, "1606.00689", "src", "tables", "t0.tex").write_text(
+                "Data Stat. & $0.0034$ & 0.0029 \\\\\n%Lepton & $0.0065$ & 0.0099 \\\\\nLepton & $0.0065$ & 0.0006\n")
+            self.assertEqual(claims.quote_results(entries, claims.bib_entries(bib), texts),
+                             [("a", "T:2016aa", "found"), ("a", "T:2016aa", "MISSING")])
+            shutil.rmtree(os.path.join(texts, "1606.00689", "src"))
+            self.assertEqual(claims.quote_results(entries, claims.bib_entries(bib), texts)[1],
+                             ("a", "T:2016aa", "unchecked"))
 
     def test_empty_quote_is_a_problem(self):
         e = claims.parse_topic('## a\n- claim: c\n- sources:\n  - Lam:1980uc, p. 1: ""\n- verified: 2026-01-01, x\n'

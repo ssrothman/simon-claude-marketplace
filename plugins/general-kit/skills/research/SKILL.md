@@ -41,6 +41,23 @@ for it.
 - Where a claim may be contested, look for further sources and state how far they agree.
 - What no source supports is listed as a gap, never reported as a finding.
 
+## Figures, tables and scans (every task)
+- **Figures:** look at the figure itself (the adapter's figure tool renders it as an image to view) when the claim or
+  value is in it. What a figure shows (a trend, an ordering, a crossing) is cited as "Fig. N", with its caption, which
+  is in the full text, as the quote. Numbers read off a plot are written `≈ <value> (read from Fig. N, approximate)`
+  (without quote marks, which are kept for verbatim quotes); they are never presented as the source's values, never
+  tabulated by compile, and never recorded as claims-index quotes. Use machine-readable data for the numbers when it
+  exists.
+- **Tables:** the text of a PDF loses a table's rows and columns. Read it in the LaTeX source when there is one (the
+  adapter's figure-and-table index gives the file and line); quote the row as written there (without the trailing
+  `\\`) and pass that file to `quotecheck.py` as another `--text`: the row must come out `found` (a quote reported
+  `unchecked` has not been checked). The location remains the paper's table number. `claims.py check` also searches
+  the LaTeX source next to a cached text.
+- **Scans:** the adapter reports a scanned paper (its text is OCR) and the version it read (a preprint is not the
+  journal version: say which one the page numbers refer to). Quote words only (OCR garbles symbols and formulas); when
+  a quote is MISSING, compare it with the page image, and say in the verification which check was made. Locations give
+  the printed page number, which can differ from the page number in the PDF file.
+
 ## cite-check (inline)
 1. **Index first:** `claims.py search` with two or three key terms, then synonyms. An entry with the same claim and
    conditions answers the request: use its sources and copy their BibTeX from the index's `refs.bib` into the

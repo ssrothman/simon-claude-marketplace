@@ -19,7 +19,9 @@ Usage:
         [--used-in <text>]
   python3 claims.py check <index> [--texts <dir>]
 `add` copies from --bib only the entries its sources cite that refs.bib lacks. `check --texts` looks for each quote in
-`<dir>/<key>.txt` or `<dir>/<eprint>/text.txt`, with `/` in old-style ids written as `_` (quotecheck.py rules). System Python 3, standard library only.
+`<dir>/<key>.txt`, else in `<dir>/*/text.txt` whose `ids.txt` (written by the field adapter's fetch tool) names the key
+or the entry's DOI, else in `<dir>/<eprint>/text.txt` with `/` in old-style ids written as `_`, and also in the LaTeX
+source next to that text (`src/**/*.tex`, for table rows) (quotecheck.py rules). System Python 3, standard library only.
 """
 import argparse
 import datetime
@@ -98,7 +100,7 @@ def eprint_of(entry):
 
 
 def cache_dir_name(arxiv_id):
-    """Cache directory of an arXiv id, as arxiv_text.py names it."""
+    """Cache directory of an arXiv id, as the HEP adapter's fulltext.py names it."""
     return re.sub(r"v\d+$", "", arxiv_id).replace("/", "_")
 
 
@@ -139,23 +141,62 @@ def problems(entries, bib):
     return out
 
 
+def doi_of(entry):
+    m = re.search(r'\bdoi\s*=\s*[{"]\s*([^}"\s]+)', entry)
+    return m.group(1) if m else ""
+
+
+def text_ids(texts):
+    """{"texkey: K" / "doi: D" / "arxiv: A" (lower case): text path} from each cache directory's ids.txt."""
+    out = {}
+    for name in sorted(os.listdir(texts)) if os.path.isdir(texts) else []:
+        ids, text = os.path.join(texts, name, "ids.txt"), os.path.join(texts, name, "text.txt")
+        if os.path.isfile(ids) and os.path.isfile(text):
+            with open(ids, encoding="utf-8") as f:
+                for line in f:
+                    if line.strip():
+                        out.setdefault(" ".join(line.split()).lower(), text)
+    return out
+
+
+def text_path(texts, key, entry, ids):
+    """Full text of a source: <key>.txt, else the cache directory whose ids.txt names its texkey or DOI, else the
+    directory of its eprint."""
+    cands = [os.path.join(texts, key + ".txt"), ids.get(f"texkey: {key}".lower())]
+    if doi_of(entry):
+        cands.append(ids.get(f"doi: {doi_of(entry)}".lower()))
+    if eprint_of(entry):
+        cands.append(os.path.join(texts, cache_dir_name(eprint_of(entry)), "text.txt"))
+    return next((c for c in cands if c and os.path.isfile(c)), None)
+
+
+def source_files(text):
+    """The LaTeX files of the source next to a cached text.txt (src/**/*.tex), where table-row quotes are found."""
+    src = os.path.join(os.path.dirname(text), "src")
+    return sorted(os.path.join(d, f) for d, _, fs in os.walk(src) for f in fs if f.endswith(".tex"))
+
+
 def quote_results(entries, bib, texts):
     """[(entry id, key, verdict)] with verdict found / MISSING / unchecked / no-text."""
-    out, cache = [], {}
+    out, cache, ids = [], {}, text_ids(texts)
+
+    def prepared(path):
+        if path not in cache:
+            with open(path, encoding="utf-8", errors="replace") as f:
+                cache[path] = quotecheck.prepare(f.read(), latex=path.endswith(".tex"))
+        return cache[path]
+
     for e in entries:
         for s in e["sources"]:
-            cands = [os.path.join(texts, s["key"] + ".txt")]
-            ep = eprint_of(bib.get(s["key"], ""))
-            if ep:
-                cands.append(os.path.join(texts, cache_dir_name(ep), "text.txt"))
-            path = next((c for c in cands if os.path.isfile(c)), None)
+            path = text_path(texts, s["key"], bib.get(s["key"], ""), ids)
             if path is None:
                 out.append((e["id"], s["key"], "no-text"))
                 continue
-            if path not in cache:
-                with open(path, encoding="utf-8", errors="replace") as f:
-                    cache[path] = quotecheck.prepare(f.read())
-            out.append((e["id"], s["key"], quotecheck.verdict(s["quote"], cache[path])))
+            tex = source_files(path)
+            v = quotecheck.verdict(s["quote"], prepared(path), latex_searched=bool(tex))
+            if v != "found" and any(quotecheck.verdict(s["quote"], prepared(t)) == "found" for t in tex):
+                v = "found"
+            out.append((e["id"], s["key"], v))
     return out
 
 

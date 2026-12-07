@@ -28,8 +28,14 @@ Hard rules
 - Every number needs a location (table, figure, equation, section, data-table name) and a verbatim quote of at most
   40 words that contains it, in double quotes. For a value from a data table, the quote is the table tool's printed
   line for that point (or the part with the value and its errors).
-- Do not read values off plots: a value only in a figure is marked figure-only, not tabulated, with the figure number
-  (markers like this are written without quote marks, which are kept for verbatim quotes).
+- A value only in a figure is marked figure-only, not tabulated, with the figure number. Look at the figure with the
+  adapter's figure tool; an approximate reading may follow the marker as `≈ <value> (read from Fig. N, approximate)`,
+  never as a value. Markers like these are written without quote marks, which are kept for verbatim quotes.
+- Read tables in the LaTeX source when the cache has one (the adapter's figure-and-table index gives the file and
+  line); the quote is the source row without its trailing `\\`, and QUOTECHECK gets that file as another --text;
+  the row must come out found, not unchecked.
+- Text from a scan (the fetch status says so) is OCR: quote words, not symbols; compare a MISSING quote with the page
+  image. Name the version read (preprint or journal) when it is not the one cited.
 - Keep apart what the adapter and the scope say must not be mixed (e.g. observed vs expected, statistical vs
   systematic uncertainty, measured vs projected).
 - Record each definition and convention exactly as the source states it; "not stated" when it does not.

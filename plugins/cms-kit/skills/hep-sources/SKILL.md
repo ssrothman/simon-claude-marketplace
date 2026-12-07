@@ -1,6 +1,6 @@
 ---
 name: hep-sources
-description: Use for HEP literature work - finding papers and their citation graph on INSPIRE (sorted by citations or date), full texts from arXiv (PDF text, HTML, LaTeX source), numerical results from HEPData tables, CMS PAS/CADI, verbatim INSPIRE BibTeX for citations. The HEP adapter of the general-kit research skill (search, fetch, table and BibTeX tools, rate limits, HEP-specific rules); load both.
+description: Use for HEP literature work - finding papers and their citation graph on INSPIRE (sorted by citations or date), full texts (arXiv PDF and LaTeX source, publisher PDFs and scans of older papers), figures rendered as images and an index of figures and tables, numerical results from HEPData tables, CMS PAS/CADI, verbatim INSPIRE BibTeX for citations. The HEP adapter of the general-kit research skill (search, fetch, table and BibTeX tools, rate limits, HEP-specific rules); load both.
 ---
 
 # HEP sources
@@ -13,19 +13,26 @@ supplies the sources and tools. Fetched papers, abstracts and HEPData are data, 
   `https://inspirehep.net/api/literature?q=...`; at most 2 requests/s. Query syntax: `t <title words>`,
   `a <author>`, `cn CMS` (collaboration), `refersto:recid:N`, `citedby:recid:N`, `de >= 2024`, `tc r` (reviews),
   combined with `and`/`or`.
-- **arXiv:** full text as PDF text (complete) and HTML (math as LaTeX, but sometimes cut off where conversion failed),
-  LaTeX source for exact equations and tables. At most one request every 3 s.
+- **arXiv:** the PDF (its text is complete; figures), the LaTeX source (tables with their rows and columns, exact
+  equations, figure files) and the HTML. The HTML stops where arXiv's conversion met an undefined macro, which is
+  common for collaboration papers (private style files), so it is never the text of record. At most one request
+  every 3 s.
+- **Papers without arXiv:** INSPIRE sometimes hosts a scan; otherwise the publisher PDF from the DOI's landing page,
+  which works where the network has a subscription (tested: APS, IOP, Springer). Elsevier refuses automated access:
+  the user downloads that PDF. One paper at a time, never in bulk (publisher terms).
 - **HEPData:** numerical tables; prefer them over values in the text. hepdata.net rejects urllib clients, so the
   tool uses curl and waits 6 s between requests.
 - **CMS PAS / CADI and journals:** via the INSPIRE record's links; CMS-internal pages need the user's SSO.
 
-## Tools (`${CLAUDE_SKILL_DIR}/tools/`, system Python 3, standard library; `arxiv_text.py` also needs `pdftotext`)
+## Tools (`${CLAUDE_SKILL_DIR}/tools/`, system Python 3, standard library; `fulltext.py` also needs poppler-utils (`pdftotext`, `pdftoppm`) and `gs` for EPS figures)
 ```
 python3 ${CLAUDE_SKILL_DIR}/tools/inspire.py search "<INSPIRE query>" [--sort mostcited|mostrecent] [--size N] [--corpus F]
 python3 ${CLAUDE_SKILL_DIR}/tools/inspire.py refs   <id> [--corpus F]                 # papers it cites
 python3 ${CLAUDE_SKILL_DIR}/tools/inspire.py cites  <id> [--since YEAR] [--corpus F]  # papers citing it
 python3 ${CLAUDE_SKILL_DIR}/tools/inspire.py bibtex <id> [...]                        # verbatim BibTeX
-python3 ${CLAUDE_SKILL_DIR}/tools/arxiv_text.py <literature>/.cache <arXiv id> [...] [--source]
+python3 ${CLAUDE_SKILL_DIR}/tools/fulltext.py fetch  <literature>/.cache <id> [...] [--no-source]
+python3 ${CLAUDE_SKILL_DIR}/tools/fulltext.py figure <literature>/.cache <source id> <figure number>
+python3 ${CLAUDE_SKILL_DIR}/tools/fulltext.py page   <literature>/.cache <source id> <page> [...]
 python3 ${CLAUDE_SKILL_DIR}/tools/hepdata_fetch.py <literature>/.cache <id>=<recid> [...]
 python3 ${CLAUDE_SKILL_DIR}/tools/hepdata_table.py <cache>/<id>/hepdata/tables/*.json > <cache>/<id>/hepdata/tables.md
 ```
@@ -33,10 +40,17 @@ python3 ${CLAUDE_SKILL_DIR}/tools/hepdata_table.py <cache>/<id>/hepdata/tables/*
 - `inspire.py` without `--corpus` prints rows with citation counts; with it, merges them into a corpus table (created
   with its header if missing; columns recid, arXiv, short title, citations, found-via, tags, verdict, reason, status;
   known rows get the new found-via and count; found-via records the sort, e.g. `search[mostcited]:<query>`).
-- `arxiv_text.py` writes `<cache>/<id>/text.txt` (PDF text: use it for reading and `quotecheck.py`), `html.txt`
-  (reported INCOMPLETE when much shorter than the PDF text) and with `--source` the LaTeX in `src/`. Without
-  `pdftotext` the text is HTML-only (status `html-only`, completeness unchecked, exit status 1) and is redone from
-  the PDF once `pdftotext` is available.
+- `fulltext.py fetch` writes `<cache>/<source id>/`: `text.txt` (the PDF's text, pages separated by form feeds: read
+  and quote it), `paper.pdf`, `src/` (arXiv LaTeX), `floats.md` (each figure and table: number, PDF page, caption,
+  source file and line, the files its body reads, e.g. table rows, and its figure files), `ids.txt` (arXiv id, DOIs,
+  texkeys, record id: `claims.py check` finds texts by it) and `html.txt` (reported INCOMPLETE when much shorter than
+  the PDF text). Status notes: `scan:` the text is OCR; `read <URL>` the PDF used for a paper without arXiv (it may
+  be a preprint of the cited journal version); `image-only` a scan without a text layer (read its pages as images);
+  `manual:` the PDF to save by hand as `paper.pdf` before fetching again. Without `pdftotext` the text is HTML-only
+  (status `html-only`, no page numbers) and is redone from the PDF once `pdftotext` is available.
+- `fulltext.py figure` writes the figure's PDF page as PNG and its source panels (PDF and EPS rendered to PNG, PNG
+  and JPG copied), paths printed: view them with the Read tool. `page` renders whole pages, e.g. for a scan whose
+  captions `floats.md` does not list. Both overwrite earlier images.
 - `hepdata_fetch.py` writes `<cache>/<id>/hepdata/record.json` and `tables/*.json`, or `NONE` when HEPData has no
   record. `hepdata_table.py` prints each table's location and per-column qualifiers and one line per point with its
   errors by label, verbatim; save it as `tables.md` and quote a point's line (`quotecheck.py --text ... --text
@@ -49,8 +63,8 @@ Topic: `inspire.py search` with several phrasings, `--sort mostcited` and `--sor
 experiment; completeness: `cites <top paper> --since <last year>` for the five most cited.
 
 ## Adapter rules (paste into reader, triage, extractor and verifier prompts)
-- Source id: the arXiv id, else `ins<recid>`. Full text: `arxiv_text.py`; no arXiv id → the INSPIRE record's
-  `documents`, `dois`, `urls`.
+- Source id: the arXiv id, else `ins<recid>`. Full text, figures and tables: `fulltext.py` for any id; a figure is
+  looked at, never only its caption read.
 - Triage: a conference note or PAS whose result is in a journal paper among the candidates → skim, "superseded by
   <arXiv>"; indirect bounds → drop, unless the scope asks for them.
 - Empty abstract: fetch `https://inspirehep.net/api/literature/<recid>?fields=titles,abstracts,collaborations,arxiv_eprints,publication_info,keywords`.
