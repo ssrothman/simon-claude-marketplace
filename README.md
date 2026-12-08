@@ -22,6 +22,9 @@ project settings is not fetched.
 The skills never name project paths. They read the *Project roles* table in the project's `CLAUDE.md`
 (template: `plugins/general-kit/templates/CLAUDE.md`).
 
+## History
+Decisions and findings behind the plugins: `JOURNAL.md`.
+
 ## Credits
 Some skills adapt material from other projects (cms-ml/marketplace, MIT; through it the IRIS-HEP marketplace,
 BSD-3-Clause, and the CMS Open Data workshop, CC-BY 4.0): `CREDITS.md`, and `VENDORED-LICENSES.md` in each plugin.
