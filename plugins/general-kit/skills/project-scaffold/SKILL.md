@@ -35,3 +35,6 @@ Templates are in this plugin's `templates/` directory (`${CLAUDE_PLUGIN_ROOT}/te
 ## When the study changes
 Update the *Project roles* table and every code pointer listed under it in the same change; skills refer to roles, so
 nothing else moves.
+
+## Gotchas
+None recorded yet.

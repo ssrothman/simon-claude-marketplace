@@ -1,6 +1,7 @@
 # LPC HTCondor submit file (template). Submit from an EL9 cmslpc node, from NFS (not EOS); mkdir logs first.
 # jobs.txt lines are "<index> <url1,url2,...>" (scripts/make_joblist.py). Preview: condor_submit -dry-run - job.jdl
-# Adapted from cms-ml/marketplace lpc-condor/assets/job.jdl (MIT).
+# Adapted from cms-ml/marketplace lpc-condor/assets/job.jdl:
+# Copyright (c) 2026 cms-ml, MIT License (full text in cms-kit's VENDORED-LICENSES.md).
 universe              = vanilla
 executable            = job.sh
 transfer_input_files  = payload.py

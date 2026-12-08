@@ -57,3 +57,10 @@ already there under that key). Then `check` offline.
 6. Rerun `check` until it reports `errors=0` and the patch is empty or deliberately left unapplied.
 7. **Report** every change (old key → new key, fields added, entries merged), every problem left for the user, and
    the searches that found nothing (from the ledger).
+
+## Gotchas
+- Titles that differ only in a charge sign or a bar (W+ vs W−, Λb vs Λ̄b, D0 vs D̄0) are judged the same work: `+`
+  and `−` are not compared, because INSPIRE's BibTeX mangles them (LHCb:2022tbc: `{\ensuremath{\mu}}+`) while
+  Crossref keeps them. Greek letters, `±` and `∓` are compared. Check such pairs by hand (2026-12-07).
+- Proceedings by one author with near-identical titles ("Phase II" vs "Phase-II") are judged the same work; no
+  title rule separates them (2026-12-07).

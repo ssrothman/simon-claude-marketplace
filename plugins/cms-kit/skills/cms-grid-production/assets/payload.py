@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Payload skeleton for assets/job.sh: python3 payload.py --inputs <url1,url2,...> --output <file>; writes exactly
 that one file. Replace the analysis part. LCG view or a container with uproot, awkward, numpy.
-Adapted from cms-ml/marketplace lpc-condor/assets/payload.py (MIT).
+Adapted from cms-ml/marketplace lpc-condor/assets/payload.py:
+Copyright (c) 2026 cms-ml, MIT License (full text in cms-kit's VENDORED-LICENSES.md).
 """
 import argparse
 

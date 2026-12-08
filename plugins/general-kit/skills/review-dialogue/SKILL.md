@@ -46,3 +46,6 @@ Round N of a document:
    only edits to the file.
 4. Before the draft is reported: a substance pass over each work package and a reader pass over the built document.
 5. The round is reported only when complete; round N+1 reviews the new draft and the replies.
+
+## Gotchas
+None recorded yet.

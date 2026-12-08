@@ -9,7 +9,8 @@ LFNs (/store/...) get --redirector in front. Files are sorted by path; --max-fil
 
 Stdout: FILES=<n> JOBS=<n> OUTPUT=<path>. Diagnostics on stderr. Exit 1 when no file is found or a listing fails.
 System Python 3, standard library; xrdfs or dasgoclient on PATH for those sources.
-Adapted from cms-ml/marketplace lpc-condor/scripts/make_filelist.py (MIT).
+Adapted from cms-ml/marketplace lpc-condor/scripts/make_filelist.py:
+Copyright (c) 2026 cms-ml, MIT License (full text in cms-kit's VENDORED-LICENSES.md).
 """
 import argparse
 import subprocess

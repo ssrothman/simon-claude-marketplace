@@ -1,7 +1,7 @@
 {
   "name": "cms-kit",
-  "version": "0.5.0",
-  "description": "CMS analysis: plotting, datasets, POG recommendations, batch and grid jobs, EOS, CMSSW development",
+  "version": "0.6.0",
+  "description": "CMS analysis: plotting, datasets, POG recommendations, batch and grid jobs, EOS, CMSSW development, HEPData records, NanoAOD skims, awkward",
   "author": {"name": "Simon Rothman"},
   "repository": "https://github.com/ssrothman/simon-claude-marketplace",
   "dependencies": ["general-kit"]

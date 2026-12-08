@@ -2,7 +2,8 @@
 # LPC HTCondor job wrapper (template). Args: JOBID INPUTS(comma-separated root:// URLs) OUTDIR(root:// URL).
 # Exit codes: 90 bad OUTDIR, 91 payload wrote no output, 92 stage-out failed, 93 no CMSSW area in the tarball;
 # other non-zero: the payload's.
-# Adapted from cms-ml/marketplace lpc-condor/assets/job.sh (MIT).
+# Adapted from cms-ml/marketplace lpc-condor/assets/job.sh:
+# Copyright (c) 2026 cms-ml, MIT License (full text in cms-kit's VENDORED-LICENSES.md).
 set -eo pipefail                              # no -u: the LCG setup.sh reads unset variables
 JOBID="$1"; INPUTS="$2"; OUTDIR="$3"
 case "$OUTDIR" in root://*) ;; *) echo "OUTDIR must be a root:// URL, got: '$OUTDIR'" >&2; exit 90;; esac

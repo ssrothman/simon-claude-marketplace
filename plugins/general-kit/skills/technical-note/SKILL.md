@@ -19,8 +19,9 @@ The document's directory, main file and figures directory are in the *Project ro
 
 ## Numbers in the text
 - Every number that comes from a result is a macro from a generated `numbers_<topic>.tex`, never typed. Copy
-  `templates/texNumbers.py` (and its test) next to the scripts: `writeNumbers('numbers_<topic>.tex', {'topicSigEff':
-  '%.1f\\%%' % (100 * eff)}, __file__)`, and `\input{numbers_<topic>.tex}` in the preamble.
+  `templates/texNumbers.py` (and its test, `templates/test_texNumbers.py`) next to the scripts:
+  `writeNumbers('numbers_<topic>.tex', {'topicSigEff': '%.1f\\%%' % (100 * eff)}, __file__)`, and
+  `\input{numbers_<topic>.tex}` in the preamble.
 - Macro names are letters only (map digits to words: `step4` → `stepFour`) and carry a topic prefix; a name defined in
   two files is a LaTeX error, which is intended. Check names before a long job, since they are only checked when the
   file is written.
@@ -36,10 +37,12 @@ The document's directory, main file and figures directory are in the *Project ro
   `-pdf`/`-outdir`/`-auxdir` by hand. The log is `.latex-build/<main>.log`.
 - After every edit, build and report from the log: errors, undefined references or citations, and multiply defined
   labels must be zero; report new overfull boxes. Read the changed pages of the PDF when a figure or table changed.
-- With `-file-line-error` (set in the template rc) errors appear as `./x.tex:12: ...`, not with a leading `!`: grep the
-  log for `^[./a-zA-Z_]*\.tex:[0-9]*:`, and check that latexmk did not end with "Errors, so I did not complete making
-  targets".
 - Scripts that run longer than a few minutes go to batch (batch-jobs skill), never to a login node.
+
+## Gotchas
+- LaTeX errors not found in the log: with `-file-line-error` (set in the template rc) they appear as
+  `./x.tex:12: ...`, not with a leading `!`. Grep the log for `^[./a-zA-Z_]*\.tex:[0-9]*:`, and check that latexmk
+  did not end with "Errors, so I did not complete making targets".
 
 ## A step's update
 Per the project's status file: update the main body, add or extend the step's appendix, update the abstract's status

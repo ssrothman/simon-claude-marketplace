@@ -12,7 +12,8 @@ submit file; when every job is done, an old resubmit file is removed.
 Stdout: TOTAL=<n> DONE=<n> MISSING=<ids,...> SMALL=<ids,...> RESUBMIT=<path or ->.
 Exit 0 when all are done, 2 when some need resubmission, 1 when the listing fails.
 System Python 3, standard library; xrdfs on PATH.
-Adapted from cms-ml/marketplace lpc-condor/scripts/check_outputs.py (MIT).
+Adapted from cms-ml/marketplace lpc-condor/scripts/check_outputs.py:
+Copyright (c) 2026 cms-ml, MIT License (full text in cms-kit's VENDORED-LICENSES.md).
 """
 import argparse
 import os

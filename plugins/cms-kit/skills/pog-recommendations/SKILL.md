@@ -19,8 +19,7 @@ description: Use whenever choosing, implementing, checking or citing a CMS POG r
 3. **Twiki pages** and anything else behind CERN SSO: ask the user (it needs their credentials or one-time code). On a
    machine with another Kerberos realm (e.g. FNAL LPC), get the CERN ticket into a separate cache so the local one is
    kept: `kinit -c FILE:$HOME/.krb5cc_cern <user>@CERN.CH`, then use `KRB5CCNAME=FILE:$HOME/.krb5cc_cern` for the SSO
-   tool. `auth-get-sso-cookie` silently saves a non-working cookie when an OTP is required. Cookies last about a day; a
-   page containing `auth.cern.ch/auth/realms` means the login lapsed.
+   tool (*Gotchas* for its failure modes).
 
 ## Correction files
 - Path: `/cvmfs/cms-griddata.cern.ch/cat/metadata/<POG>/<era-campaign>/<YYYY-MM-DD>/<file>.json.gz`. Always pin a dated
@@ -44,3 +43,7 @@ description: Use whenever choosing, implementing, checking or citing a CMS POG r
   meanwhile, and where the details are; long write-ups (evidence, events, files) get their own file.
 - Draft only: contacting a POG (Mattermost, e-mail, GitLab issues) is the user's call. When answered, remove the item
   and record the answer in the relevant journal.
+
+## Gotchas
+- `auth-get-sso-cookie` silently saves a non-working cookie when an OTP is required. Cookies last about a day; a page
+  containing `auth.cern.ch/auth/realms` means the login lapsed.

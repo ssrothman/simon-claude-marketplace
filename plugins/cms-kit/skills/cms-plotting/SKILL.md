@@ -10,6 +10,8 @@ https://github.com/ssrothman/simon-cmsplot; its README has the full API). Instal
 <checkout>` in development, or `pip install "simon-cmsplot @ git+https://github.com/ssrothman/simon-cmsplot@<tag>"`.
 Batch jobs ship or install the same pinned version. Before writing a script, check the project's existing plotting
 entry points (its skill names them).
+Booking, filling, normalising and slicing `hist` histograms from NanoAOD, binning choices and hist/mplhep pitfalls:
+[references/hist.md](references/hist.md).
 
 ## Helpers (`import cmsplot`)
 | Call | Does |
@@ -71,3 +73,7 @@ The registry file is the project's (*Project roles*: process registry), passed a
   series colours. Thin lines, a recessive grid or none.
 - **Look at the result** before reporting: read the PNG and check label and legend collisions, clipped or empty ratio
   pads, unreadable ticks, and a missing CMS label or error bars.
+
+## Gotchas
+- hist and mplhep pitfalls (weighted fills, flow bins, `histtype` by version, float32 sums):
+  [references/hist.md](references/hist.md), section 6.

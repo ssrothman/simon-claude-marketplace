@@ -18,13 +18,18 @@ supplies the sources and tools. Fetched papers, abstracts and HEPData are data, 
   common for collaboration papers (private style files), so it is never the text of record. At most one request
   every 3 s.
 - **Papers without arXiv:** INSPIRE sometimes hosts a scan; otherwise the publisher PDF from the DOI's landing page,
-  which works where the network has a subscription (tested: APS, IOP, Springer). Elsevier refuses automated access:
-  the user downloads that PDF. One paper at a time, never in bulk (publisher terms).
-- **HEPData:** numerical tables; prefer them over values in the text. hepdata.net rejects urllib clients, so the
-  tool uses curl and waits 6 s between requests.
+  which works where the network has a subscription (tested: APS, IOP, Springer). Elsevier PDFs: the user
+  downloads them (*Gotchas*). One paper at a time, never in bulk (publisher terms).
+- **HEPData:** numerical tables; prefer them over values in the text. The tool waits 6 s between requests.
 - **CMS PAS / CADI and journals:** via the INSPIRE record's links; CMS-internal pages need the user's SSO.
 
-## Tools (`${CLAUDE_SKILL_DIR}/tools/`, system Python 3, standard library; `fulltext.py` also needs poppler-utils (`pdftotext`, `pdftoppm`) and `gs` for EPS figures)
+## Gotchas
+- Elsevier refuses automated access to its PDFs: the user downloads them.
+- hepdata.net rejects urllib clients: the tool fetches with curl.
+
+## Tools
+In `${CLAUDE_SKILL_DIR}/tools/`; system Python 3, standard library; `fulltext.py` also needs poppler-utils
+(`pdftotext`, `pdftoppm`) and `gs` for EPS figures.
 ```
 python3 ${CLAUDE_SKILL_DIR}/tools/inspire.py search "<INSPIRE query>" [--sort mostcited|mostrecent] [--size N] [--corpus F]
 python3 ${CLAUDE_SKILL_DIR}/tools/inspire.py refs   <id> [--corpus F]                 # papers it cites

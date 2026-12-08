@@ -61,7 +61,8 @@ for it.
 ## cite-check (inline)
 1. **Index first:** `claims.py search` with two or three key terms, then synonyms. An entry with the same claim and
    conditions answers the request: use its sources, and add them to the document's bibliography with the
-   bibliography skill (`bibcheck.py add`; the index's `refs.bib` holds the same verbatim entries). An entry with status `needs-recheck` is rechecked first.
+   bibliography skill (`bibcheck.py add`; the index's `refs.bib` holds the same verbatim entries). An entry with
+   status `needs-recheck` is rechecked first.
 2. **Find** the source: the adapter's search (sorted by citations for established results), the references of a
    standard review, then a web search.
 3. **Open the location** in the full text (adapter's fetch tool, into `<literature>/.cache`) and copy the words that
@@ -127,3 +128,6 @@ prompts' `{{SKILL_DIR}}` is `${CLAUDE_SKILL_DIR}`.
 An adapter skill names the source APIs and rate limits, the tools to search, fetch full texts, read data tables and
 get BibTeX, and field-specific rules (e.g. observed vs expected limits) pasted into the prompts. Without an adapter,
 search the web, fetch pages with WebFetch, and record each query as the row's found-via.
+
+## Gotchas
+None recorded yet.

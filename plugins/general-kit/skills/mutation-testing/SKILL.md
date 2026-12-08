@@ -22,7 +22,7 @@ bug the test exists to catch and show that the test fails, then restore the code
 2. In place only when a copy is impractical: edit, run, restore with an edit, rerun green.
 3. Run only the tests that cover the mutated code; record the command and the failing test.
 
-## Traps
+## Gotchas
 - **Python bytecode:** `.pyc` files are validated by source mtime (whole seconds) and size, so a same-size mutation
   restored within a second leaves the mutant's bytecode in use (or the reverse). Run with `PYTHONDONTWRITEBYTECODE=1`
   and delete the package's and the tests' `__pycache__` before each run, or work on a copy.

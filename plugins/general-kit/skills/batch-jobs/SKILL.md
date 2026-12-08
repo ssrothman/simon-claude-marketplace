@@ -46,8 +46,6 @@ writing or debugging jobs).
 - Running jobs are checked, not only failures: a job past 2× its expected time or below 50% CPU efficiency is
   investigated (inputs, logs via `condor_tail`), not waited on. HTCondor: `condor_q <cluster> -af JobCurrentStartDate
   RemoteUserCpu` gives wall and CPU time.
-- A job can upload its output and then never exit: check whether its output already exists before treating it as
-  slow, and remove it if so.
 - Many idle jobs: `condor_q -better-analyze` on one. If they match only slots that would need draining, or few slots
   pass the memory or disk step, lower the request toward measured use × 2 (`condor_qedit <job> RequestMemory <MB>`)
   and fix the default where it is set. If the pool is simply full, order the queue (`JobPrio`) so complete units finish
@@ -62,3 +60,7 @@ writing or debugging jobs).
 - Record in the project's journal: what was submitted (tag, code commit, configuration), jobs and failures with causes,
   the user's decisions, measured resources, and where the outputs are.
 - When a batch task is done, in-flight jobs have been waited for and their results used.
+
+## Gotchas
+- A job can upload its output and then never exit (seen: 7 h at 7% CPU efficiency): check whether its output
+  already exists before treating it as slow, and remove it if so.

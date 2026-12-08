@@ -1,11 +1,16 @@
 ---
 name: cmssw-dev
-description: Use when changing, building or testing CMSSW packages and cmsRun configurations - scram builds and unit tests, TestProcessor tests, mutation checks of C++ tests, validation on MiniAOD, adding a configurable module parameter, and committing packages kept as git submodules. Batch production is cms-grid-production.
+description: Use when setting up, changing, building or testing CMSSW code and cmsRun configurations - choosing a release and SCRAM_ARCH, creating or switching a release area, cmssw-elX containers for older releases, git cms-addpkg, writing an EDAnalyzer/EDProducer and its configuration, inspecting EDM files (edmDumpEventContent, edmProvDump), scram builds and unit tests, TestProcessor tests, mutation checks of C++ tests, validation on MiniAOD, adding a configurable module parameter, and committing packages kept as git submodules. Batch production is cms-grid-production.
 ---
 
 # CMSSW package development
 
 The project's skill names the development area, the packages, their test data and validation recipes.
+
+| Working on | Read |
+|---|---|
+| Choosing a release and arch, creating or switching an area, containers for old releases | [references/releases-and-containers.md](references/releases-and-containers.md), [scripts/setup-release.sh](scripts/setup-release.sh) |
+| Inspecting EDM files; a first module, BuildFile and configuration | [references/edm-and-modules.md](references/edm-and-modules.md) |
 
 ## Build and test
 ```
@@ -15,7 +20,7 @@ scram b -j8 && scram b runtests          # from $CMSSW_BASE/src, never via a sym
 - A change that alters physics output: run the package's validation recipe on test MiniAOD before reporting.
 - Config-level tests (python unittest of the cmsRun configuration) run inside cmsenv.
 
-## Traps
+## Gotchas
 - scram compiles with `-Werror=missing-braces` (`std::array` needs `{{...}}`) and turns unused variables into errors.
 - **Stale binaries:** a build that fails leaves the previous test binary in place, and `scram b runtests` runs it.
   Check that the build succeeded before reading test results.
@@ -25,6 +30,19 @@ scram b -j8 && scram b runtests          # from $CMSSW_BASE/src, never via a sym
   libraries (e.g. libisl).
 - `edm::test::TestProcessor` needs `JobReportService` for `TFileService`; calling `testBeginRun` after `test()` crashed
   in `clearPrincipal`, so test run-level products first.
+
+From cms-ml/marketplace `cmssw` (the iminuit item: `lpc-condor`; MIT) unless marked checked:
+- `cmsenv` is per shell: new terminals, batch jobs and `cmssw-elX` containers need `cmsset_default.sh` and `cmsenv`
+  again. Config edits need no rebuild; `.cc`, `.h` and `BuildFile.xml` edits do.
+- "not available for arch": the release is not built for this `SCRAM_ARCH` (`setup-release.sh <release> --list`).
+- `git cms-addpkg` fails with "destination path ... already exists" unless `src/` was empty at `git cms-init`.
+- `~/.local` shadows CMSSW's Python (`cannot import name 'version' from 'packaging'`): `export
+  PYTHONNOUSERSITE=1`; extra packages go into `scram-venv` (check `scram tool list` first).
+- `VarParsing("analysis")` renames the output when `maxEvents` is set (`hists.root` → `hists_numEvent1000.root`,
+  checked on CMSSW_15_0_22).
+- Read products through tokens (`consumes<>` in the constructor, `iEvent.get(token)`), not `getByLabel`.
+- CMSSW's Python is old for fitting (CMSSW_15_0_21: iminuit 1.2): use an LCG view or a container for that.
+- Open Data 2015 needs `CMSSW_7_6_7` and 2016 `CMSSW_10_6_30`, both `cmssw-el7` on EL9.
 
 ## Mutation checks (C++)
 Tests must be shown to discriminate (general-kit mutation-testing). Per mutation: edit the source, `scram b` from

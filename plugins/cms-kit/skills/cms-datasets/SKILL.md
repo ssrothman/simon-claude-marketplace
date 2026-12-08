@@ -19,9 +19,9 @@ description: Use when finding or inspecting CMS datasets - DAS queries with dasg
 | file list | `file dataset=<ds>` (LFNs); one file's events: `file file=<lfn> \| grep file.nevents` |
 | CMSSW release, request names | `release dataset=<ds>`, `config dataset=<ds>` (task names carry the McM prepid) |
 | parent / child | `parent dataset=<ds>`, `child dataset=<ds>` (premix AODSIM often has no recorded parent) |
-| sites with replicas | `site dataset=<ds>` (includes tape: use rucio for disk) |
+| sites with replicas | `site dataset=<ds>` (tape too: *Gotchas*) |
 | datasets of a run range | `dataset dataset=/Muon*/Run2022F*/MINIAOD`, then `run` per dataset |
-| data runs and lumis | `run dataset=<ds>`; `file,run,lumi dataset=<ds> run=<r>`; `lumi file=<lfn>` (`lumi dataset=... run=...` fails with a DAS parser error) |
+| data runs and lumis | `run dataset=<ds>`; `file,run,lumi dataset=<ds> run=<r>`; `lumi file=<lfn>` (not `lumi dataset=... run=...`: *Gotchas*) |
 
 Normalisation never uses DAS event counts: use the sum of generator weights over the jobs actually processed.
 
@@ -57,10 +57,15 @@ quota and is visible to others, so ask first.
   `export PATH=$HOME/.local/bin:/cvmfs/cms-bril.cern.ch/brilconda310/bin:$PATH`, then
   `brilcalc lumi -c web -u /fb --normtag /cvmfs/cms-bril.cern.ch/cms-lumi-pog/Normtags/normtag_PHYSICS.json -i <json>`,
   with `-i` the golden JSON or the processed-lumis JSON of a production.
-- A year that `normtag_PHYSICS` does not cover yet fails with "Failed to find data table". The PPD per-year Run 3
-  recommendations (linked from the PdmV Run 3 analysis TWiki) then say to run brilcalc without `--normtag` (online
-  luminosity); the document says so. Public Google Slides text: `curl -sL
+
+## Gotchas
+- brilcalc fails with "Failed to find data table" for a year that `normtag_PHYSICS` does not cover yet. The PPD
+  per-year Run 3 recommendations (linked from the PdmV Run 3 analysis TWiki) then say to run brilcalc without
+  `--normtag` (online luminosity); the document says so. Public Google Slides text: `curl -sL
   https://docs.google.com/presentation/d/<id>/export/txt`.
+- `lumi dataset=<ds> run=<r>` fails with a DAS parser error: query `file,run,lumi dataset=<ds> run=<r>` or
+  `lumi file=<lfn>`.
+- `site dataset=<ds>` lists tape sites too; jobs cannot read `*_Tape` RSEs: check disk replicas with rucio.
 
 ## Copying files
 `xrdcp root://cmsxrootd.fnal.gov/<lfn> <scratch or a git-ignored test-data directory>` (any site via the redirector).
