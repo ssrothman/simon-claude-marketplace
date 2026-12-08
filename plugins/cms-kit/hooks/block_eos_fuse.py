@@ -28,8 +28,28 @@ def strings(x):
 
 
 def fuseTokens(text):
-    """Tokens that name /eos outside an xrootd URL."""
-    return [t for t in TOKEN.findall(text) if EOS.search(t) and not re.match(r'x?root://', t)]
+    """Tokens that name /eos outside an xrootd URL, per simple command: in `xrdfs root://host ...` and
+    `eos root://host ...` the path arguments are xrootd paths, not FUSE ones."""
+    bad = []
+    # a redirection target is its own part, so `xrdfs ... > /eos/...` is still checked
+    for part in re.split(r'[;|&\n()`<>]', text):
+        toks = TOKEN.findall(part)
+        bad += [t for t in toks[xrootdArgs(toks):] if EOS.search(t) and not re.match(r'x?root://', t)]
+    return bad
+
+
+# what may precede the command word: wrappers, their flags and durations, VAR=value assignments (TOKEN splits at '=')
+PREFIX = re.compile(r'timeout|time|nice|nohup|env|command|exec|stdbuf|-\S*|\d+[smhd]?|[A-Z_][A-Z0-9_]*|x?root://\S*')
+
+
+def xrootdArgs(toks):
+    """Index of the first token checked: past the arguments when the command is `xrdfs|eos root://host ...`, else 0."""
+    for i, t in enumerate(toks):
+        if re.fullmatch(r'(.*/)?(xrdfs|eos)', t):
+            return len(toks) if i + 1 < len(toks) and re.match(r'x?root://', toks[i + 1]) else 0
+        if not PREFIX.fullmatch(t):
+            return 0
+    return 0
 
 
 # Tools whose input carries free text (file contents, search regexes): only these keys name paths. Commands are

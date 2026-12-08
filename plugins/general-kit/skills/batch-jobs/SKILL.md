@@ -6,11 +6,16 @@ description: Use when submitting, sizing, monitoring or triaging batch work (HTC
 # Batch jobs
 
 The project's batch tools, their permissions and its measured job sizes live in its own skills; this skill is the
-common procedure. Long processes go to batch, never to a login node.
+common procedure. Long processes go to batch, never to a login node. HTCondor submit files, job wrappers, holds,
+retries and completeness checks: [references/htcondor.md](references/htcondor.md) (field knowledge, read when
+writing or debugging jobs).
 
 ## Shape of a submission
 - Many parallel short jobs (about 1-2 h each), never one long job, also for a small test or pilot: a long job loses
   everything to one failure and hides a slow input.
+- But never many times more jobs than can run at once (the slots the pool gives you, or the scheduler's throttle):
+  the extra jobs only run one after another, like one long job with scheduler overhead added. For a large sample, make
+  each job longer so the count stays near what can run concurrently.
 - Code that runs on the workers must work in an environment the workers have (a container or a software stack on a
   shared filesystem), not a personal environment on the submit node. Each script's docstring names its environment.
 - Jobs snapshot the code at submission: finish edits (and rebuild compiled parts) first; later edits do not reach

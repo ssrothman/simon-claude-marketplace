@@ -1,0 +1,31 @@
+# LPC HTCondor submit file (template). Submit from an EL9 cmslpc node, from NFS (not EOS); mkdir logs first.
+# jobs.txt lines are "<index> <url1,url2,...>" (scripts/make_joblist.py). Preview: condor_submit -dry-run - job.jdl
+# Adapted from cms-ml/marketplace lpc-condor/assets/job.jdl (MIT).
+universe              = vanilla
+executable            = job.sh
+transfer_input_files  = payload.py
+should_transfer_files = YES
+when_to_transfer_output = ON_EXIT
+
+# Defaults, overridable on the command line: condor_submit JOBS=jobs_one.txt OUTDIR=root://... job.jdl
+# Not $(OUTDIR:default): that macro is passed unexpanded when the default contains '-'.
+if !defined JOBS
+  JOBS = jobs.txt
+endif
+if !defined OUTDIR
+  OUTDIR = root://cmseos.fnal.gov//store/user/YOUR_USERNAME/YOUR_AREA
+endif
+arguments   = "$(jobid) $(inputs) $(OUTDIR)"
+environment = "ENV_MODE=lcg OUT_EXT=root"
+
+output = logs/job_$(Cluster)_$(jobid).out
+error  = logs/job_$(Cluster)_$(jobid).err
+log    = logs/cluster_$(Cluster).log
+
+# From a measured test job (peak RSS × ~2), never a round guess.
+request_memory = 2000
+# The LPC condor_submit adds use_x509userproxy (X509_USER_PROXY from voms-proxy-init on a cmslpc node): no proxy line.
+# Instead of ENV_MODE, a container from /cvmfs/unpacked.cern.ch, e.g.:
+# +ApptainerImage = "/cvmfs/unpacked.cern.ch/registry.hub.docker.com/coffeateam/coffea-almalinux9:2026.11.0-py3.13"
+
+queue jobid,inputs from $(JOBS)

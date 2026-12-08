@@ -45,6 +45,26 @@ class Hook(unittest.TestCase):
                           ('Grep', {'pattern': 'x', 'path': '/eos/uscms/store'})):
             self.assertTrue(self.denied(tool, **inp), (tool, inp))
 
+    def test_fuse_next_to_an_xrootd_command_is_denied(self):
+        x = 'xrdfs root://eospublic.cern.ch ls /eos/opendata/cms'
+        for cmd in (x + '; ls ' + F, x + ' && cat ' + F, x + ' | xargs ls ' + F, 'ls $(%s) %s' % (x, F),
+                    'echo `%s` %s' % (x, F), x + '\nhead ' + F, 'xrdfs ls ' + F, 'eos ls ' + F,
+                    'xrdcp root://cmseos.fnal.gov//store/a.root ' + F,
+                    'xrdfs root://cmseos.fnal.gov ls /store/user/x > ' + F, 'xrdfs root://cmseos.fnal.gov cat /store/a >' + F,
+                    'find /eos/uscms/store -name "*.root" -exec xrdfs root://cmseos.fnal.gov stat {} \\;',
+                    'find /eos/uscms/store -exec xrdfs root://cmseos.fnal.gov stat {} +',
+                    'ls xrdfs root://cmseos.fnal.gov ' + F, 'X=' + F + ' xrdfs root://cmseos.fnal.gov ls /store'):
+            self.assertTrue(self.denied('Bash', command=cmd), cmd)
+
+    def test_paths_of_xrdfs_and_eos_with_a_host_are_xrootd(self):
+        for cmd in ('xrdfs root://eospublic.cern.ch ls -l /eos/opendata/cms/Run2016H',
+                    'timeout 60 xrdfs root://eoscms.cern.ch stat /eos/cms/store/x.root',
+                    'timeout -s KILL 5m nice xrdfs root://eoscms.cern.ch ls /eos/cms 2>&1 | head',
+                    '/usr/bin/xrdfs root://eoscms.cern.ch ls /eos/cms; echo done',
+                    'eos root://eoscms.cern.ch ls -l /eos/cms/store/user',
+                    'EOS_MGM_URL=root://eosuser.cern.ch eos root://eosuser.cern.ch quota /eos/user/s/someone'):
+            self.assertFalse(self.denied('Bash', command=cmd), cmd)
+
     def test_xrootd_and_text_are_allowed(self):
         for tool, inp in (('Bash', {'command': 'xrdcp root://cmseos.fnal.gov//store/user/a.root .'}),
                           ('Bash', {'command': 'xrdcp root://cmseos.fnal.gov/' + F + ' .'}),

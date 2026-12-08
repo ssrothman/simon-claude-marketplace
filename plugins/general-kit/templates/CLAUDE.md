@@ -93,9 +93,10 @@ architectural decisions and their reasons), each with what would make it retirab
 work.
 
 ## Tooling
-Plugins (simon-claude-marketplace): `general-kit` (research, review-dialogue, technical-note, mutation-testing,
-batch-jobs, project-scaffold; agents reviewer, skeptical-reader, source-extractor, source-verifier; safe-command hook)
-and <`cms-kit` (cms-plotting, cms-datasets, pog-recommendations, cms-grid-production, cmssw-dev, hep-sources)>.
+Plugins (simon-claude-marketplace): `general-kit` (research, bibliography, review-dialogue, technical-note,
+mutation-testing, batch-jobs, project-scaffold; agents reviewer, skeptical-reader, source-extractor, source-verifier;
+safe-command hook) and <`cms-kit` (cms-plotting, cms-datasets, pog-recommendations, cms-grid-production, eos-xrootd,
+cmssw-dev, hep-sources)>.
 Project skills in `.claude/skills/`: <name: what it adds>.
 
 ## Agent workflows

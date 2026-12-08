@@ -5,7 +5,7 @@ Claude Code plugins for research software and CMS analysis.
 | Plugin | Contents |
 |---|---|
 | `general-kit` | Verified literature research, bibliography checks (`bibcheck.py`), review dialogues with reviewer agents, technical notes, mutation testing, batch-job sizing and monitoring, project scaffolding (CLAUDE.md template with the project roles table) |
-| `cms-kit` | CMS plotting (with the `simon-cmsplot` package), datasets (DAS, rucio, McM, brilcalc), POG recommendations, grid production (CRAB, LPC condor), CMSSW development. Depends on `general-kit`. |
+| `cms-kit` | CMS plotting (with the `simon-cmsplot` package), datasets (DAS, rucio, McM, brilcalc), POG recommendations, batch and grid work (CRAB, LPC condor, CERN lxbatch, CMS Connect; job templates), EOS and xrootd, CMSSW development. Depends on `general-kit`. |
 
 ## Install
 Once per machine:
@@ -21,6 +21,9 @@ project settings is not fetched.
 ## Project configuration
 The skills never name project paths. They read the *Project roles* table in the project's `CLAUDE.md`
 (template: `plugins/general-kit/templates/CLAUDE.md`).
+
+## Credits
+Some skills adapt material from other projects (cms-ml/marketplace, MIT): `CREDITS.md`, and `VENDORED-LICENSES.md` in each plugin.
 
 ## Development
 `claude plugin validate --strict .` and the same for each `plugins/<name>`; bump `version` in a plugin's
