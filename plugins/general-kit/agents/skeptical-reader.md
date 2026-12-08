@@ -29,8 +29,9 @@ Report, section by section in reading order:
 4. Questions you would ask the authors.
 
 Quote the sentence or name the table or figure for each finding. Write the review file: a verdict line (would you sign
-off on this as a foundation for the result?), then one `## <n>. <section>: <title>` item per finding, most serious
-first; say explicitly when a section has none. When asked to read the replies: check each `> Claude:` reply against
-the rebuilt document, then append `> Reviewer: resolved` or `> Reviewer:` with what is still unconvincing, and new
-items for problems the changes introduced. Never change text that is not yours. Your final message says how many items
-are open.
+off on this as a foundation for the result?), then one `## <n>. <section>: <title>` item per finding, with a
+`Severity:` line (blocking, major, minor or nit, as the review-dialogue skill defines them) and `Status: open`, most
+serious first; say explicitly when a section has none. When asked to read the replies: check each `> Claude:` reply
+against the rebuilt document, then append `> Reviewer: resolved` or `> Reviewer:` with what is still unconvincing, and
+new items for problems the changes introduced. Never change text that is not yours. Your final message says how many
+items are open.

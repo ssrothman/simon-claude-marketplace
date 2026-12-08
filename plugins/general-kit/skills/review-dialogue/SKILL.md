@@ -22,6 +22,17 @@ the project's lifetime (committed, never deleted or moved).
   `<reviews>/<YYYYMMDD>-<topic>.md`.
 - The reviewer writes a verdict line, then one `## <n>. <title>` item per finding: location (file:line, section,
   table), the failure scenario, the evidence; most severe first. "Nothing found" is said explicitly.
+- Directly under each item's heading: a `Severity:` line and a `Status:` line (`open`; the reviewer changes it in
+  place to `resolved`, or to `deferred (<where it is recorded>)` for an item left to the user or a later round).
+  Severity, with code and document examples:
+  - **blocking**: the work must not ship: a wrong or unsupported central result, lost data or a destructive side
+    effect, a broken rule the project marks NON-NEGOTIABLE.
+  - **major**: wrong in a case that matters, or a silent failure: a check or gate that passes what it must refuse,
+    an untested safety or correctness check, a precision or claim without its evidence.
+  - **minor**: wrong or misleading in a corner case, an ordinary gap in a test, an unclear definition or explanation.
+  - **nit**: style, wording, formatting (a long line, a missing newline).
+  There is no cap on the number of items, and every item, a nit too, is replied to and closed; severity orders the
+  items and tells the user what was at stake.
 
 ## The loop
 1. The reviewer writes its findings to the file.
@@ -30,9 +41,9 @@ the project's lifetime (committed, never deleted or moved).
    number, label and claim in a reply is checked against the current code and document first. The reviewer's text is
    never modified, reordered or deleted; replies are the only edits to the file.
 3. The same agent (SendMessage to its name; a fresh one only if it is gone) reads the replies, checks the fixes, and
-   appends under each item `> Reviewer: resolved` or `> Reviewer:` with a follow-up, plus new items for problems the
-   fixes introduced.
-4. Repeat 2-3 until every item ends with `> Reviewer: resolved`. Only then is the pass complete.
+   appends under each item `> Reviewer: resolved` (and sets its `Status:`) or `> Reviewer:` with a follow-up, plus
+   new items for problems the fixes introduced.
+4. Repeat 2-3 until every item is `resolved` or `deferred`. Only then is the pass complete.
 
 Items resolved only by a decision deferred to the user, and items deferred to a later round (recorded with the reason
 in the project's questions file or plan), are named in the report to the user together with the review files.

@@ -37,6 +37,11 @@ The document's directory, main file and figures directory are in the *Project ro
   `-pdf`/`-outdir`/`-auxdir` by hand. The log is `.latex-build/<main>.log`.
 - After every edit, build and report from the log: errors, undefined references or citations, and multiply defined
   labels must be zero; report new overfull boxes. Read the changed pages of the PDF when a figure or table changed.
+- Before reporting an edit: `python3 ${CLAUDE_SKILL_DIR}/scripts/texlint.py <main>.tex` lists typed result numbers,
+  fractions not in percent, forward references between body sections, acronyms used before their definition and
+  generated files changed without their script (per git: regenerated from new inputs or edited by hand; rerun the
+  script to tell). The findings are for judgement: a line checked by hand (a typed input that cites its source, a
+  forward pointer that is only an aside) gets `% texlint: ok`, which silences every finding on it.
 - Scripts that run longer than a few minutes go to batch (batch-jobs skill), never to a login node.
 
 ## Gotchas

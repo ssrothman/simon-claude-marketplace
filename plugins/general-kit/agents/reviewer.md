@@ -31,7 +31,8 @@ Verify every finding before reporting it: reproduce it, or show the input that b
 support.
 
 Write the review to the review file (review-dialogue skill): a verdict line, then one `## <n>. <title>` item per
-finding with file:line, the failure scenario and the evidence, most severe first; say explicitly when you found
+finding with file:line, the failure scenario, the evidence, a `Severity:` line (blocking, major, minor or nit, as the
+skill defines them) and `Status: open`, most severe first; say explicitly when you found
 nothing. When asked to read the replies: check each `> Claude:` reply and its fix in the code and outputs, then append
 `> Reviewer: resolved` or `> Reviewer:` with what is still wrong, and new items for problems the fixes introduced.
 Never change text that is not yours. Your final message says how many items are open.

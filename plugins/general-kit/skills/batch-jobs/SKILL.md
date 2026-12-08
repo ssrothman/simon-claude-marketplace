@@ -43,6 +43,11 @@ writing or debugging jobs).
 - Start a self-paced `/loop` right after a large submission. Each tick: progress, idle and held jobs, run time and CPU
   efficiency against the expectation, outputs; merge or collect as units complete. Pick the delay from how fast the
   state changes (a 1-2 h job: check every 20-30 min).
+- HTCondor: `python3 ${CLAUDE_SKILL_DIR}/scripts/jobstat.py <user logs> --expected-min <M> [--jobs]` gives per job the
+  state, exit code, wall time, memory, and for finished jobs CPU efficiency and use against request, and one summary
+  line with flags (running past 2x the expected time; finished below 50% CPU efficiency or over the memory request; a
+  memory request over 4x the peak use). Its summary line is the tick's record; the CPU efficiency of running jobs
+  comes from `condor_q` (next point).
 - Running jobs are checked, not only failures: a job past 2× its expected time or below 50% CPU efficiency is
   investigated (inputs, logs via `condor_tail`), not waited on. HTCondor: `condor_q <cluster> -af JobCurrentStartDate
   RemoteUserCpu` gives wall and CPU time.

@@ -21,6 +21,15 @@ bug the test exists to catch and show that the test fails, then restore the code
    copy). The tree is never left mutated.
 2. In place only when a copy is impractical: edit, run, restore with an edit, rerun green.
 3. Run only the tests that cover the mutated code; record the command and the failing test.
+4. The tool does steps 1 and 3: list the mutants in a JSON file (`[{"file": ..., "old": ..., "new": ..., "note": ...}]`,
+   `old` occurring once), then `python3 ${CLAUDE_SKILL_DIR}/scripts/mutate.py --root <tree> --mutants m.json --test
+   "<command>" [--build "<command>"] --table evidence.md [--scratch <project scratch>] [--exclude <big data>
+   <build dir>]`. It copies the tree (no `.git`, no `__pycache__`, no excluded patterns; links stay links), checks
+   that the unmutated copy passes, runs each mutant there with `PYTHONDONTWRITEBYTECODE=1`, and writes the table
+   (killed, survived, build failed, bad pattern, timeout); exit 2 when one survived. A mutant of a file outside the
+   copy (absolute, or through a link) is refused. Commands reach the real files for anything outside the copy: a
+   build directory configured for the original tree builds the original sources, so exclude it and configure a fresh
+   one with `--build`.
 
 ## Gotchas
 - **Python bytecode:** `.pyc` files are validated by source mtime (whole seconds) and size, so a same-size mutation

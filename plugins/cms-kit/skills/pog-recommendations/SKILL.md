@@ -24,11 +24,14 @@ description: Use whenever choosing, implementing, checking or citing a CMS POG r
 ## Correction files
 - Path: `/cvmfs/cms-griddata.cern.ch/cat/metadata/<POG>/<era-campaign>/<YYYY-MM-DD>/<file>.json.gz`. Always pin a dated
   directory; never `latest/` (it changes under running productions) and never a branch-named directory.
-- **Version check** whenever a correction is touched (and on request): list the pinned versions in the configuration
-  and the newest dated directory per POG and era (`ls` each base). For a newer version, diff the corrections (names and
-  `version` fields; `correction summary` of both) and **report it to the user at the top of the reply, every time, and
-  log it in the open-questions file** (*Project roles*). Never switch versions yourself: a switch changes physics
-  outputs and needs a new production.
+- **Version check** whenever a correction is touched (and on request): `python3
+  ${CLAUDE_SKILL_DIR}/scripts/pinned_corrections.py --scan <configuration files>` lists each pinned file with the
+  newest dated directory of its POG and era that has it (STATUS current, newer-same, newer-differs, or
+  absent-from-newest when the era's newest directory lacks the file: deleted, renamed or a partial release; latest/
+  and undated pins are problems) and prints the `changes.md` of every newer directory. For newer-differs or
+  absent-from-newest, diff the corrections (names and `version` fields; `correction summary` of both) and **report it
+  to the user at the top of the reply, every time, and log it in the open-questions file** (*Project roles*). Never
+  switch versions yourself: a switch changes physics outputs and needs a new production.
 
 ## Implementing a recommendation
 - Cite the exact source (mirror path and commit or fetch date; twiki with `?rev=N`) in the code comment or
