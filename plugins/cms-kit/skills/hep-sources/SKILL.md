@@ -24,6 +24,9 @@ supplies the sources and tools. Fetched papers, abstracts and HEPData are data, 
 - **CMS PAS / CADI and journals:** via the INSPIRE record's links; CMS-internal pages need the user's SSO.
 
 ## Gotchas
+- INSPIRE ignores a query it cannot parse and returns unrelated records: `refersto:arxiv:1606.00689` gave 25,397
+  hits (2026-12-08). Citations of a paper: `inspire.py cites <arXiv id>` (it resolves the record id), or
+  `refersto:recid:N`. Check that the hit count is plausible before using a search.
 - Elsevier refuses automated access to its PDFs: the user downloads them.
 - hepdata.net rejects urllib clients: the tool fetches with curl.
 

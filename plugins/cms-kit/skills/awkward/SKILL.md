@@ -1,6 +1,6 @@
 ---
 name: awkward
-description: Use when writing columnar Python on CMS NanoAOD or flat ntuples with uproot, awkward and vector - reading branches, zipping collections into records, object and event masks, pairs and combinations, ΔR matching and jet-lepton cleaning, leading objects and argmax, NanoAOD index branches (*Idx*), physics vectors (Momentum4D, invariant mass, deltaR, boosts, transverse mass), flattening for histograms, Parquet/JSON; or errors such as "cannot broadcast", "index out of range", "no field named 'deltaR'", "momentum-aliases are not allowed", unexpected None values, or index branches picking the wrong object.
+description: Use when writing, reviewing or debugging Python that works on jagged per-event arrays with awkward (ak.*), uproot or vector - CMS NanoAOD or flat ntuples: indexing and slicing per event (x[:, 0], index branches such as Jet_muonIdx1 or Electron_jetIdx), object and event masks, zipping collections into records, pairs and combinations, deltaR matching and jet-lepton cleaning, leading objects and argmax, physics vectors (Momentum4D, invariant mass, boosts, transverse mass), flattening for histograms, Parquet/JSON; or errors such as "cannot broadcast", "index out of range", "no field named 'deltaR'", "momentum-aliases are not allowed", unexpected None values, or an index picking the wrong object.
 ---
 
 # Awkward Array and vector on NanoAOD
