@@ -23,11 +23,14 @@ Templates (LPC; adapt elsewhere): [assets/job.jdl](assets/job.jdl), [assets/job.
 dataset, an xrootd directory or a file list), [scripts/check_outputs.py](scripts/check_outputs.py) (missing or small
 outputs → a resubmit list).
 
-## Permissions (defaults; the project's skill may be stricter)
-- **Without asking:** dry runs, status queries, reading logs and triaging, merging when no job is missing.
-- **Ask first, every time:** real submissions (also a single test job), resubmissions, merging with missing jobs,
-  recovery productions, submitting from a dirty tree, anything that deletes or moves files on EOS or in the production
-  work area. Past answers do not carry over to a new production tag.
+## Permissions (defaults; the project's skill has the project's list)
+- **Without asking:** dry runs, status queries, reading logs and triaging, merging when no job is missing; and,
+  within the batch and storage budget of a plan the user approved, real submissions of what that plan names (after
+  the known-answer run and an inspected pilot job, general-kit batch-jobs) and one resubmission of failed jobs.
+- **Ask first:** real submissions (also a single test job) that no approved plan covers or that would exceed its
+  budget, further resubmissions, merging with missing jobs, recovery productions, submitting from a dirty tree,
+  anything that deletes or moves files on EOS or in the production work area. Past answers do not carry over to a
+  new production tag.
 - Submissions record provenance (code commits, configuration) and are made from a committed tree.
 - Never `condor_submit -dry-run` on CMS Connect: its wrapper submits for real.
 
@@ -36,8 +39,9 @@ outputs → a resubmit list).
    commits being produced (cmssw-dev skill). A tarball or payload copied at the first submission is reused, so rebuilt
    code needs a new tag.
 2. **Dry run.** Condor: `condor_submit -dry-run - <jdl>` (LPC) and a local run of the wrapper on one job's inputs.
-   CRAB: every test job exits 0; its runtime estimates come from a tiny test and mean nothing. Report and ask.
-3. **Submit** after the user's OK; record cluster and schedd (LPC) or the task directory (CRAB).
+   CRAB: every test job exits 0; its runtime estimates come from a tiny test and mean nothing. Report (and ask,
+   unless an approved plan covers the submission).
+3. **Submit** (after the user's OK where *Permissions* asks for it); record cluster and schedd (LPC) or the task directory (CRAB).
 4. **Monitor** (batch-jobs, *Monitoring*): failures triaged before any resubmission, with the site reference's table;
    running jobs checked against expected time and CPU efficiency.
 5. **Check and merge**: missing outputs from the expected list (`check_outputs.py`, or the project's tool), then the
