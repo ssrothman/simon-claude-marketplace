@@ -41,7 +41,8 @@ outputs → a resubmit list).
 2. **Dry run.** Condor: `condor_submit -dry-run - <jdl>` (LPC) and a local run of the wrapper on one job's inputs.
    CRAB: every test job exits 0; its runtime estimates come from a tiny test and mean nothing. Report (and ask,
    unless an approved plan covers the submission).
-3. **Submit** (after the user's OK where *Permissions* asks for it); record cluster and schedd (LPC) or the task directory (CRAB).
+3. **Submit** (after the user's OK where *Permissions* asks for it); record cluster and schedd (LPC) or the task
+   directory (CRAB).
 4. **Monitor** (batch-jobs, *Monitoring*): failures triaged before any resubmission, with the site reference's table;
    running jobs checked against expected time and CPU efficiency.
 5. **Check and merge**: missing outputs from the expected list (`check_outputs.py`, or the project's tool), then the
