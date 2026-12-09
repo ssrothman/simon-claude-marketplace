@@ -1,12 +1,14 @@
 ---
 name: mutation-testing
-description: Use to show that tests are non-vacuous and discriminating - after writing or changing a test of nontrivial logic, when a review asks for evidence, or when a test passes suspiciously easily. Mutation recipe for Python and compiled code, the traps that make a mutant silently not run (stale bytecode, stale binaries, mtimes), and how to report the evidence.
+description: Use on demand, not routinely - when a reviewer or the user doubts that a specific test or validation can fail, or when one passes suspiciously easily - to show it with a planted defect. Mutation recipe for Python and compiled code, the traps that make a mutant silently not run (stale bytecode, stale binaries, mtimes), and how to report the evidence.
 ---
 
 # Mutation testing
 
-A test is evidence only if a plausible bug makes it fail. For each nontrivial behaviour a test covers, introduce the
-bug the test exists to catch and show that the test fails, then restore the code and show that it passes.
+A test is evidence only if a plausible bug makes it fail. Mutation checks are not routine: the first line of defence
+is a validation of the result against a known answer, seen once to fail on a defective input. Use this skill when a
+specific test or validation is in doubt: introduce the bug it exists to catch and show that it fails, then restore
+the code and show that it passes.
 
 ## Choosing mutants
 - The bug the test is meant to catch: a wrong sign or factor in a formula, a dropped term (e.g. a correlation), an

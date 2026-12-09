@@ -27,8 +27,12 @@ writing or debugging jobs).
   not used, and its traceback is in the job's stderr.
 - Long scans (fits, grid points) run one point per job, merged afterwards: the cost per point can vary by large
   factors (e.g. near a physical boundary).
-- Large submissions are preceded by a dry run or a single test job, and need the user's OK unless a plan the user
-  approved covers them.
+- **Known-answer run first.** Before any submission, the code runs locally, in minutes, on a subsample, end to end
+  including the writing of its outputs, and the result is compared with what was predicted (a previous number, an
+  injected truth, a limit). A dry run shows that jobs start, not that the answer is right. The journal line of the
+  submission names the check and its result. A project may enforce this in its submit script.
+- Large submissions start with a pilot job whose output content is inspected (not only its exit code), and need the
+  user's OK unless they are within the budget of a plan the user approved.
 
 ## Sizing
 - Request the minimum resources sized from measured use: the peak memory and disk of a test job or of finished jobs

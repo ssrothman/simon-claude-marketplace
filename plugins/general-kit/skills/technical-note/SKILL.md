@@ -49,10 +49,16 @@ The document's directory, main file and figures directory are in the *Project ro
   `./x.tex:12: ...`, not with a leading `!`. Grep the log for `^[./a-zA-Z_]*\.tex:[0-9]*:`, and check that latexmk
   did not end with "Errors, so I did not complete making targets".
 
-## A step's update
-Per the project's status file: update the main body, add or extend the step's appendix, update the abstract's status
-block (if the document has one) and the status file. Each appendix states the method, tools, external recommendations
-followed, validation, and results with their inputs (production tag, configuration).
+## A round's update
+- Start from the outline that the study's current objectives call for (the project's status file), not from the
+  previous round's sections: move existing material into it, rewrite it or drop it. Nothing is kept because it
+  exists; scripts and generated files that no longer feed the document are deleted with their sections.
+- After regenerating numbers: `python3 ${CLAUDE_SKILL_DIR}/scripts/numdiff.py <document dir>` lists every macro that
+  changed against the last commit (`--from <rev>` for an earlier version). Each change is explained (journal), and
+  every sentence that quotes or interprets a changed number is reread.
+- Update the abstract's status block (if the document has one) and the status file. Each study states its method,
+  tools, external recommendations followed, validation, and results with their inputs (production tag,
+  configuration).
 
 ## Structure
 - Dependency order: each section uses only what came before it. Definitions, inputs and their validation, and the
@@ -82,7 +88,9 @@ followed, validation, and results with their inputs (production tag, configurati
 The text must convince a skeptical third-party expert.
 - Exact statements (a pure sample, an identity, closure of a method on its own inputs) are verified to the precision
   of the test, with enough statistics that the test's precision is well below the measurement's. A residual at 2-3σ is
-  investigated until explained or fixed, never reported as "within 3σ".
+  investigated until explained or fixed, never reported as "within 3σ" or "consistent".
+- A validation counts only once it has been seen to fail on an input with a planted defect (a shifted truth, a
+  swapped sample, a dropped term): a test that cannot fail is not evidence.
 - Closure and validation tests use inputs independent of the ones the method was built from and report the pull
   distribution over all parameters (mean, width, χ² probability), not only the largest pull.
 - Every claimed precision is compared with a no-information control (the same procedure on inputs with the

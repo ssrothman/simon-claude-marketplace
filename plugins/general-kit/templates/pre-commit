@@ -1,0 +1,3 @@
+#!/bin/sh
+# Documentation must match the repository (tools/check_docs.py).
+exec python3 "$(git rev-parse --show-toplevel)/tools/check_docs.py"

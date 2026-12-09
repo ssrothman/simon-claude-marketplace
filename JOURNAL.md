@@ -9,6 +9,7 @@ repository; what they settled is summarised here.
 3. 2026-12-07/08: port from cms-ml/marketplace (phase 7)
 4. 2026-12-08: tools, shorter skills, review severities (phases 3-5)
 5. 2026-12-08: evals (phase 6)
+6. 2026-12-09: workflow v2 (general-kit 0.8.0)
 
 ## 1. 2026-12-07: plan for general-kit and cms-kit
 - Motivation: a literature pipeline built on many extraction and verification agents was too slow and expensive,
@@ -68,3 +69,16 @@ repository; what they settled is summarised here.
   workspace is writable). `bibcheck.py` cannot write its patch there (bib-clean 0.50 with against 0.70 without), and
   every Bash call is reported as failed, so runs sometimes abandon the INSPIRE tool (task-hep-cites +0.33). To be
   reported to Claude Code; the tools were not changed around it.
+
+## 6. 2026-12-09: workflow v2 (general-kit 0.8.0)
+- Source: an audit of one review round of the boostedV project (123 review items, 281 batch submissions). 61% of the
+  items and 25 of the 28 most severe were conceptual, statistical or implementation errors; six validations could not
+  fail by construction; no unit test had caught a real bug before review while about 75 mutants were written; 104
+  submissions were aborted.
+- Changes: a method card and a design check before code; a validation counts once seen to fail on a planted defect;
+  a known-answer run before any batch submission; mutation checks on demand only; the reader pass after the substance
+  passes; nits closed by the author; documents rebuilt from an outline each round; reversible decisions made and
+  recorded, irreversible ones asked (CLAUDE.md template). Tools: `numdiff.py` (changed number macros between two
+  versions), templates `check_docs.py` and `pre-commit`.
+- Decisions (user, 2026-12-09): tests for library numerics only, against a known answer; generic rules in a user-level
+  CLAUDE.md; the changes on a branch for the user to merge.

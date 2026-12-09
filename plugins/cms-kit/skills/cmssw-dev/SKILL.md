@@ -45,10 +45,11 @@ From cms-ml/marketplace `cmssw` (the iminuit item: `lpc-condor`; MIT) unless mar
 - Open Data 2015 needs `CMSSW_7_6_7` and 2016 `CMSSW_10_6_30`, both `cmssw-el7` on EL9.
 
 ## Mutation checks (C++)
-Tests must be shown to discriminate (general-kit mutation-testing). Per mutation: edit the source, `scram b` from
-`src/`, **confirm it compiled** (a mutant that leaves a variable unused or breaks braces fails to build, and the stale
-binary would pass), run the test, restore with an edit (or `touch` the restored file), rebuild, rerun. Report each
-mutation and the failing test. Compile-fail ctest cases: check that a compiling mutant matches no expected-error regex.
+On demand, when a specific test is in doubt (general-kit mutation-testing). Per mutation: edit the source, `scram b`
+from `src/`, **confirm it compiled** (a mutant that leaves a variable unused or breaks braces fails to build, and the
+stale binary would pass), run the test, restore with an edit (or `touch` the restored file), rebuild, rerun. Report
+each mutation and the failing test. Compile-fail ctest cases: check that a compiling mutant matches no expected-error
+regex.
 
 ## Adding a configurable parameter
 No `fillDescriptions` default is relied on for a tracked parameter: it is set from the project's configuration. A new
